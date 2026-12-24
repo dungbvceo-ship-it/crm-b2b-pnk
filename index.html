@@ -42,13 +42,16 @@ section{padding:52px 0}h2{font-size:25px;margin:0 0 6px;text-wrap:balance}.lead{
 .note{font-size:12.5px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line);background:#fafbfd}
 @media (max-width:720px){.dbody{grid-template-columns:1fr}.dmenu{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line)}.dmenu small{display:none}}
 .price .card{text-align:center;padding:26px 18px}.price .hot{box-shadow:0 0 0 2px var(--brand)}.pu{color:var(--muted);margin:2px 0 14px}.pp{font-size:21px;font-weight:700;color:var(--brand)}
+.hacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#uchip{display:inline-flex;align-items:center;gap:8px;font-size:13px}#uchip img{width:28px;height:28px;border-radius:50%}
+.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}.frm label{font-size:12.5px;color:var(--muted);display:grid;gap:4px}.frm input,.frm select,td select,td input,textarea{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);width:100%}textarea{min-height:110px}.msg{font-size:13px;color:var(--muted);margin:6px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}.tw{overflow:auto}
 footer{padding:26px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a>
 <nav aria-label="Mục lục"><a href="#quy-trinh">Quy trình</a><a href="#mo-phong">Sau đăng nhập</a><a href="#vai-tro">Vai trò</a><a href="#goi">Bảng giá</a></nav>
-<a class="btn pri" href="tel:0833892206">0833 892 206</a></div></header>
+<span class="hacts"><span id="uchip" hidden></span><button class="btn" id="login" type="button">Đăng nhập</button><a class="btn pri" href="tel:0833892206">0833 892 206</a></span></div></header>
+<section id="lam-viec" hidden style="padding:28px 0 0"><div class="wrap"><div class="demo"><div class="dbar"><b id="wtitle">Khu vực làm việc</b><span class="tag" id="wrole"></span></div><div class="dmain" id="work" aria-live="polite"></div></div></div></section>
 
 <div class="hero"><div class="wrap">
   <div class="eyebrow">Dành cho phòng khám và bệnh viện làm khám đoàn</div>
@@ -135,5 +138,9 @@ $('roles').addEventListener('click', e => { const b = e.target.closest('button[d
 $('rolecards').innerHTML = ROLE.map(r => `<div class="card"><h3>${esc(r.ten)}</h3><p>${esc(r.mo)}</p></div>`).join('');
 draw();
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
