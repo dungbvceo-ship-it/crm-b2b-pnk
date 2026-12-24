@@ -4,49 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CRM B2B khám sức khỏe doanh nghiệp</title>
-<meta name="description" content="Công cụ quản lý khám sức khỏe doanh nghiệp cho phòng khám, bệnh viện: quản lý đoàn khám theo mốc tiến độ, bảng việc theo vai trò, doanh thu, công nợ. Dùng thử: 0833 892 206.">
+<meta name="description" content="Công cụ quản lý khám sức khỏe doanh nghiệp cho phòng khám, bệnh viện: 6 mốc tiến độ của mỗi đoàn khám, bảng việc theo vai trò, số liệu tổng hợp cho lãnh đạo. Dùng thử: 0833 892 206.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f8fb;--panel:#fff;--ink:#1f2a3d;--muted:#6b7890;--line:#e6eaf1;--brand:#2563eb;--navy:#14244a;--accent:#f26a21}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
-a{color:var(--brand)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:var(--panel);box-shadow:0 1px 0 var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.logo{font-weight:700;font-size:17px;color:var(--navy)}.logo span{color:var(--accent)}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+:root{--bg:#f6f8fb;--panel:#fff;--ink:#1f2a3d;--muted:#63708a;--line:#e6eaf1;--brand:#2563eb;--navy:#14244a;--accent:#f26a21;--ok:#15803d;--bad:#b42318;--badbg:#fdecea;--warn:#b45309}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+a{color:var(--brand)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--panel);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:5}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:16px;color:var(--navy);text-decoration:none}.logo span{color:var(--accent)}
+header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}header nav a:hover{color:var(--brand)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer;font:inherit;font-weight:600}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.hero{background:var(--navy);color:#fff;padding:64px 0}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0 14px;max-width:18ch;text-wrap:balance}
-.hero p{max-width:62ch;color:#c9d5ee;margin:0 0 24px;font-size:17px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c9d5ee}
+.hero{background:var(--navy);color:#fff;padding:60px 0}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 14px;max-width:20ch;text-wrap:balance}
+.hero p{max-width:64ch;color:#c9d5ee;margin:0 0 24px;font-size:17px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c9d5ee}
 .acts{display:flex;gap:10px;flex-wrap:wrap}.hero .btn:not(.pri){background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-section{padding:48px 0}h2{font-size:24px;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:var(--panel);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 1px var(--line)}
-.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted)}
-.price .card{text-align:center;padding:28px 18px}.price .hot{box-shadow:0 0 0 2px var(--brand)}.pu{color:var(--muted);margin:2px 0 14px}.pp{font-size:22px;font-weight:700;color:var(--brand)}
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+section{padding:52px 0}h2{font-size:25px;margin:0 0 6px;text-wrap:balance}.lead{color:var(--muted);margin:0 0 24px;max-width:70ch}
+.card{background:var(--panel);border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 1px var(--line)}
+.card h3{margin:0 0 6px;font-size:15.5px}.card p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+/* Quy trình 6 mốc */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;counter-reset:s}
+.step{position:relative;background:var(--panel);border-radius:12px;padding:16px 14px;box-shadow:0 0 0 1px var(--line);border-top:4px solid var(--c)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
+.step:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:20px;font-size:22px;color:var(--muted);z-index:1}
+.step h3{margin:0 0 4px;font-size:14.5px;line-height:1.3}.step .when{font-size:12px;color:var(--c);font-weight:600}.step ul{margin:8px 0 0;padding-left:16px;color:var(--muted);font-size:13px}.step .who{margin-top:8px;font-size:12px;color:var(--ink)}
+@media (max-width:980px){.flow{grid-template-columns:repeat(2,1fr)}.step::after{display:none}}@media (max-width:520px){.flow{grid-template-columns:1fr}}
+.loop{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.loop span{background:var(--panel);box-shadow:0 0 0 1px var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+/* Mô phỏng */
+.demo{background:var(--panel);border-radius:14px;box-shadow:0 2px 10px rgba(16,24,40,.07),0 0 0 1px var(--line);overflow:hidden}
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--navy);color:#fff}.dbar b{font-size:14px}.tag{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:12px}
+.roles{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}.roles button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}.roles button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.dbody{display:grid;grid-template-columns:190px 1fr;min-height:360px}.dmenu{background:#f1f4f9;padding:12px;border-right:1px solid var(--line)}.dmenu div{padding:7px 10px;border-radius:8px;font-size:13.5px}.dmenu div.on{background:var(--panel);font-weight:600;box-shadow:0 0 0 1px var(--line)}.dmenu small{display:block;color:var(--muted);margin:0 10px 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.dmain{padding:16px;min-width:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.tile{border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);border-left:3px solid var(--brand)}.tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:21px;font-weight:700}.tile.r{border-left-color:var(--bad)}.tile.g{border-left-color:var(--ok)}.tile.a{border-left-color:var(--accent)}
+.dmain h4{margin:14px 0 8px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;font-size:12px}.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;background:#eef1f6;color:var(--ink)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.ok{background:#e3f5ec;color:var(--ok)}
+.note{font-size:12.5px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line);background:#fafbfd}
+@media (max-width:720px){.dbody{grid-template-columns:1fr}.dmenu{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line)}.dmenu small{display:none}}
+.price .card{text-align:center;padding:26px 18px}.price .hot{box-shadow:0 0 0 2px var(--brand)}.pu{color:var(--muted);margin:2px 0 14px}.pp{font-size:21px;font-weight:700;color:var(--brand)}
+footer{padding:26px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="logo">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</div><a class="btn pri" href="tel:0833892206">Gọi 0833 892 206</a></div></header>
+<header><div class="wrap"><a class="logo" href="#">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a>
+<nav aria-label="Mục lục"><a href="#quy-trinh">Quy trình</a><a href="#mo-phong">Sau đăng nhập</a><a href="#vai-tro">Vai trò</a><a href="#goi">Bảng giá</a></nav>
+<a class="btn pri" href="tel:0833892206">0833 892 206</a></div></header>
+
 <div class="hero"><div class="wrap">
   <div class="eyebrow">Dành cho phòng khám và bệnh viện làm khám đoàn</div>
-  <h1>Quản lý trọn vòng đời một đoàn khám sức khỏe doanh nghiệp</h1>
-  <p>Từ tiếp cận doanh nghiệp, ký hợp đồng, chuẩn bị và tổ chức khám, trả kết quả, đến nghiệm thu và thu tiền. Mỗi bộ phận có bảng việc riêng, lãnh đạo nhìn được toàn cảnh.</p>
-  <div class="acts"><a class="btn pri" href="tel:0833892206">Liên hệ dùng thử: 0833 892 206</a><a class="btn" href="#goi">Xem các gói dịch vụ</a></div>
+  <h1>Mỗi đoàn khám đi qua 6 mốc, mỗi người biết rõ việc của mình</h1>
+  <p>Quản lý trọn vòng đời một đoàn khám sức khỏe doanh nghiệp: từ lúc khách khai báo, ký hợp đồng, chuẩn bị và tổ chức khám, trả kết quả, đến nghiệm thu và thu tiền.</p>
+  <div class="acts"><a class="btn pri" href="#mo-phong">Xem mô phỏng sau đăng nhập</a><a class="btn" href="#quy-trinh">Xem quy trình</a></div>
 </div></div>
-<section><div class="wrap"><h2>Công cụ làm được gì</h2><div class="grid">
-  <div class="card"><h3>Bảng việc theo từng vai trò</h3><p>Mỗi người một bảng việc riêng: chọn mốc tiến độ, cập nhật tình trạng, thấy ngay việc trễ và việc sắp đến hạn.</p></div>
-  <div class="card"><h3>Mỗi đoàn 6 mốc tiến độ</h3><p>Từ chốt hợp đồng, chuẩn bị nhân sự và vật tư, ngày khám, trả kết quả đến nghiệm thu và thu tiền.</p></div>
-  <div class="card"><h3>Bảng Kanban trực quan</h3><p>Nhìn toàn bộ đoàn khám và cơ hội kinh doanh theo từng giai đoạn trên một màn hình.</p></div>
-  <div class="card"><h3>Bảng điều hành cho lãnh đạo</h3><p>Doanh thu, công nợ, tiến độ đoàn, hiệu quả từng nhân viên kinh doanh và khối lượng việc từng bộ phận.</p></div>
-  <div class="card"><h3>Nhập liệu chuẩn hóa</h3><p>Phiếu khai thác doanh nghiệp, danh sách tiếp cận; tự kiểm tra mã số thuế, số điện thoại, email, số tiền.</p></div>
-  <div class="card"><h3>Tài khoản và phân quyền</h3><p>Đăng nhập bằng Gmail, tài khoản theo từng công ty, giám đốc duyệt; mỗi vai trò chỉ thấy đúng phần việc của mình.</p></div>
-</div></div></section>
-<section id="goi" style="padding-top:0"><div class="wrap"><h2>Các gói dịch vụ</h2><div class="grid price">
+
+<section id="quy-trinh"><div class="wrap">
+  <h2>Quy trình một đoàn khám trên CRM</h2>
+  <p class="lead">Mỗi đoàn tự sinh danh sách đầu việc theo 6 mốc, hạn tính từ ngày khám. Việc nào trễ, ai đang giữ, hệ thống chỉ ra ngay.</p>
+  <div class="flow">
+    <div class="step" style="--c:#b45309"><h3>Chốt hợp đồng, danh sách</h3><div class="when">Trước khám 5 đến 7 ngày</div><ul><li>Khách khai báo thông tin đoàn</li><li>Soạn, duyệt, ký hợp đồng</li><li>Nhận danh sách người khám</li></ul><div class="who">Kinh doanh · Sale Admin · Giám đốc</div></div>
+    <div class="step" style="--c:#1d4ed8"><h3>Đủ nhân sự, lịch khám</h3><div class="when">Trước khám 3 đến 4 ngày</div><ul><li>Kiểm tra công suất, xếp lịch</li><li>Xác nhận bác sĩ, kỹ thuật viên</li><li>Khảo sát địa điểm</li></ul><div class="who">Sale Admin · Hành chính · Điều dưỡng</div></div>
+    <div class="step" style="--c:#7e22ce"><h3>Đủ vật tư, sẵn sàng</h3><div class="when">Trước khám 1 đến 2 ngày</div><ul><li>Chuẩn bị vật tư, máy móc</li><li>Bố trí xe, hậu cần</li><li>Nhắc lịch người đi khám</li></ul><div class="who">Điều dưỡng Setup · Hành chính · CSKH</div></div>
+    <div class="step" style="--c:#be185d"><h3>Ngày khám</h3><div class="when">Ngày 0</div><ul><li>Bàn giao lưu ý của đoàn</li><li>Đối soát đăng ký với thực hiện</li><li>Ghi nhận phát sinh ngoài gói</li></ul><div class="who">Kinh doanh · Điều dưỡng Setup</div></div>
+    <div class="step" style="--c:#0e7490"><h3>Trả kết quả, báo cáo</h3><div class="when">Sau khám 4 đến 10 ngày</div><ul><li>Kết luận, đóng hồ sơ</li><li>Trả kết quả từng người</li><li>Báo cáo tổng hợp cho doanh nghiệp</li></ul><div class="who">Điều dưỡng hồ sơ · Giám đốc · Kinh doanh</div></div>
+    <div class="step" style="--c:#15803d"><h3>Nghiệm thu, thu tiền</h3><div class="when">Sau khám 12 đến 50 ngày</div><ul><li>Biên bản nghiệm thu</li><li>Xuất hóa đơn, đối soát tiền về</li><li>Chăm sóc, mời tái ký</li></ul><div class="who">Sale Admin · Kế toán · CSKH</div></div>
+  </div>
+  <div class="loop"><span>Mỗi lần cập nhật việc, tiến độ đoàn tự đổi</span><span>Việc trễ hiện đỏ kèm số ngày trễ</span><span>Lãnh đạo thấy đoàn nào đang kẹt ở mốc nào</span></div>
+</div></section>
+
+<section id="mo-phong" style="padding-top:0"><div class="wrap">
+  <h2>Sau khi đăng nhập: số liệu tổng hợp theo đúng vai trò</h2>
+  <p class="lead">Chọn một vai trò để xem người đó thấy gì ngay sau khi đăng nhập. Đây là màn hình mô phỏng với số liệu mẫu, không phải số liệu thật.</p>
+  <div class="demo"><div class="dbar"><b id="dname"></b><span class="tag">Mô phỏng · số liệu mẫu</span></div>
+    <div class="roles" id="roles" role="group" aria-label="Chọn vai trò"></div>
+    <div class="dbody"><div class="dmenu" id="dmenu"></div><div class="dmain" id="dmain" aria-live="polite"></div></div>
+    <div class="note" id="dnote"></div></div>
+</div></section>
+
+<section id="vai-tro" style="padding-top:0"><div class="wrap">
+  <h2>Phân tách vai trò người dùng</h2>
+  <p class="lead">Tài khoản do giám đốc duyệt. Mỗi vai trò chỉ thấy đúng phần việc và số liệu của mình.</p>
+  <div class="grid" id="rolecards"></div>
+</div></section>
+
+<section id="goi" style="padding-top:0"><div class="wrap"><h2>Các gói dịch vụ</h2><p class="lead">Giá từ 1,2 triệu đồng/tháng.</p><div class="grid price">
   <div class="card"><h3>Gói Cơ bản</h3><div class="pu">3 người dùng</div><div class="pp">1,2 triệu đồng/tháng</div></div>
   <div class="card hot"><h3>Gói Nâng cao</h3><div class="pu">10 người dùng</div><div class="pp">Liên hệ báo giá</div></div>
   <div class="card"><h3>Gói Cao cấp</h3><div class="pu">50 người dùng</div><div class="pp">3,4 triệu đồng/tháng</div></div>
 </div><p style="color:var(--muted);margin-top:18px">Liên hệ <a href="tel:0833892206">0833 892 206</a> để dùng thử hoặc chọn gói phù hợp.</p></div></section>
 <footer><div class="wrap">CRM B2B khám sức khỏe doanh nghiệp · Điện thoại 0833 892 206 · crm-b2b-pnk.pro</div></footer>
+
+<script>
+// Số liệu mẫu cho phần mô phỏng: tên doanh nghiệp và con số đều là giả định
+const MOC = ['Chốt hợp đồng', 'Đủ nhân sự', 'Đủ vật tư', 'Ngày khám', 'Trả kết quả', 'Nghiệm thu, thu tiền'];
+const DOAN = [
+  { ten: 'Công ty Mẫu An Phát', ngay: '28/12', sl: 120, nv: 'KD01', moc: 2, gt: 96, no: 96, tre: 1 },
+  { ten: 'Nhà máy Mẫu Bình Minh', ngay: '05/01', sl: 340, nv: 'KD02', moc: 0, gt: 255, no: 255, tre: 0 },
+  { ten: 'Công ty Mẫu Cát Tường', ngay: '19/12', sl: 45, nv: 'KD01', moc: 4, gt: 38, no: 38, tre: 2 },
+  { ten: 'Tập đoàn Mẫu Đông Á', ngay: '12/12', sl: 210, nv: 'KD03', moc: 5, gt: 168, no: 84, tre: 0 },
+  { ten: 'Công ty Mẫu Gia Hưng', ngay: '08/01', sl: 60, nv: 'KD02', moc: 1, gt: 48, no: 48, tre: 0 },
+  { ten: 'Trường Mẫu Hòa Bình', ngay: '02/12', sl: 80, nv: 'KD03', moc: 5, gt: 52, no: 0, tre: 0 }];
+const VIEC = [
+  ['Duyệt hợp đồng và chính sách giá', 'Giám đốc', 0, 'Nhà máy Mẫu Bình Minh', 'Còn 2 ngày'], ['Soạn và trình ký hợp đồng', 'Sale Admin', 0, 'Nhà máy Mẫu Bình Minh', 'Còn 2 ngày'],
+  ['Gửi danh sách người khám theo mẫu', 'Kinh doanh', 0, 'Nhà máy Mẫu Bình Minh', 'Còn 4 ngày'], ['Xác nhận bác sĩ, kỹ thuật viên', 'Hành chính', 1, 'Công ty Mẫu Gia Hưng', 'Còn 3 ngày'],
+  ['Khảo sát địa điểm, sơ đồ bàn khám', 'Điều dưỡng Setup', 1, 'Công ty Mẫu Gia Hưng', 'Còn 2 ngày'], ['Chuẩn bị vật tư, phiếu, ống mẫu', 'Điều dưỡng Setup', 2, 'Công ty Mẫu An Phát', 'Trễ 1 ngày'],
+  ['Nhắc lịch và hướng dẫn trước khám', 'Chăm sóc khách hàng', 2, 'Công ty Mẫu An Phát', 'Hạn hôm nay'], ['Trả kết quả cá nhân', 'Điều dưỡng hồ sơ', 4, 'Công ty Mẫu Cát Tường', 'Trễ 2 ngày'],
+  ['Hoàn thiện báo cáo tổng hợp', 'Điều dưỡng hồ sơ', 4, 'Công ty Mẫu Cát Tường', 'Trễ 1 ngày'], ['Gửi báo cáo cho doanh nghiệp', 'Kinh doanh', 4, 'Công ty Mẫu Cát Tường', 'Còn 1 ngày'],
+  ['Xuất hóa đơn', 'Kế toán', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 3 ngày'], ['Đối soát tiền về', 'Kế toán', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 10 ngày'],
+  ['Lập biên bản nghiệm thu', 'Sale Admin', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 1 ngày'], ['Gọi nhắc người có bất thường tái khám', 'Chăm sóc khách hàng', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 2 ngày']];
+// Vai trò: tien = có thấy số tiền; pham = phạm vi đoàn; menu = các mục được vào
+const ROLE = [
+  { ten: 'Giám đốc (admin)', bp: 'Giám đốc', tien: 1, pham: 'all', menu: ['Bảng điều hành', 'Bảng việc', 'Đoàn khám', 'Nhập liệu', 'Tra cứu, tổng hợp', 'Tài khoản, phân quyền'], mo: 'Thấy toàn bộ: doanh thu, công nợ, tiến độ mọi đoàn, hiệu quả từng nhân viên. Là người duy nhất duyệt tài khoản và phân quyền.' },
+  { ten: 'Kinh doanh', bp: 'Kinh doanh', tien: 1, pham: 'nv', nv: 'KD01', menu: ['Bảng việc', 'Đoàn khám', 'Nhập liệu', 'Hiệu quả của tôi'], mo: 'Thấy các đoàn gắn mã nhân viên của mình, chỉ tiêu và kết quả cá nhân, việc phải làm với từng đoàn.' },
+  { ten: 'Sale Admin', bp: 'Sale Admin', tien: 1, pham: 'all', menu: ['Bảng việc', 'Đoàn khám', 'Xuất hồ sơ', 'Nhập liệu', 'Công nợ'], mo: 'Điều phối mọi đoàn: hợp đồng, lịch khám, nghiệm thu; phân công việc cho các bộ phận.' },
+  { ten: 'Kế toán', bp: 'Kế toán', tien: 1, pham: 'all', menu: ['Bảng việc', 'Doanh thu', 'Công nợ', 'Hóa đơn'], mo: 'Thấy doanh thu, công nợ, hóa đơn cần xuất và tiền về của mọi đoàn.' },
+  { ten: 'Chăm sóc khách hàng', bp: 'Chăm sóc khách hàng', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám'], mo: 'Thấy lịch đoàn và việc chăm sóc trước, sau khám. Không thấy số tiền.' },
+  { ten: 'Điều dưỡng Setup', bp: 'Điều dưỡng Setup', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám', 'Công suất'], mo: 'Thấy đoàn sắp khám, công suất và việc chuẩn bị vật tư, địa điểm. Không thấy số tiền.' },
+  { ten: 'Điều dưỡng hồ sơ', bp: 'Điều dưỡng hồ sơ', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám'], mo: 'Thấy việc hồ sơ, trả kết quả, báo cáo của từng đoàn. Không thấy số tiền.' },
+  { ten: 'Hành chính', bp: 'Hành chính', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám', 'Công suất'], mo: 'Thấy việc nhân sự, xe, hậu cần cho đoàn. Không thấy số tiền.' }];
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let cur = 0;
+function draw() { const r = ROLE[cur], ds = DOAN.filter(d => r.pham === 'all' || d.nv === r.nv), admin = cur === 0, vs = VIEC.filter(v => admin || v[1] === r.bp), late = vs.filter(v => v[4].startsWith('Trễ')).length, sum = k => ds.reduce((a, d) => a + d[k], 0);
+  $('roles').innerHTML = ROLE.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${esc(x.ten)}</button>`).join('');
+  $('dname').textContent = 'Đăng nhập với vai trò: ' + r.ten + (r.nv ? ' (mã ' + r.nv + ')' : '');
+  $('dmenu').innerHTML = '<small>Menu của vai trò này</small>' + r.menu.map((m, i) => `<div class="${i ? '' : 'on'}">${esc(m)}</div>`).join('');
+  $('dmain').innerHTML = `<div class="tiles"><div class="tile"><div class="k">${r.pham === 'nv' ? 'Đoàn của tôi' : 'Đoàn đang theo dõi'}</div><div class="v">${ds.length}</div></div><div class="tile a"><div class="k">Người dự kiến khám</div><div class="v">${sum('sl')}</div></div><div class="tile ${late ? 'r' : 'g'}"><div class="k">${admin ? 'Việc trễ toàn hệ thống' : 'Việc trễ của tôi'}</div><div class="v">${late}</div></div><div class="tile"><div class="k">${admin ? 'Việc đang mở' : 'Việc cần làm'}</div><div class="v">${vs.length}</div></div>${r.tien ? `<div class="tile g"><div class="k">Giá trị hợp đồng</div><div class="v">${sum('gt')} triệu</div></div><div class="tile r"><div class="k">Công nợ</div><div class="v">${sum('no')} triệu</div></div>` : ''}</div>
+  <h4>${r.pham === 'nv' ? 'Đoàn gắn mã ' + r.nv : 'Tiến độ các đoàn'}</h4><table><thead><tr><th>Đoàn</th><th>Ngày khám</th><th class="num">Số người</th><th>Đang ở mốc</th>${r.tien ? '<th class="num">Hợp đồng</th>' : ''}</tr></thead><tbody>${ds.map(d => `<tr><td>${esc(d.ten)}</td><td>${d.ngay}</td><td class="num">${d.sl}</td><td>${d.moc + 1}. ${MOC[d.moc]} ${d.tre ? `<span class="pill bad">${d.tre} việc trễ</span>` : ''}</td>${r.tien ? `<td class="num">${d.gt} triệu</td>` : ''}</tr>`).join('')}</tbody></table>
+  <h4>${admin ? 'Việc đang mở của các bộ phận' : 'Việc của ' + r.bp}</h4>${vs.length ? `<table><thead><tr><th>Đầu việc</th>${admin ? '<th>Bộ phận</th>' : ''}<th>Đoàn</th><th>Mốc</th><th>Hạn</th></tr></thead><tbody>${vs.map(v => `<tr><td>${esc(v[0])}</td>${admin ? `<td>${esc(v[1])}</td>` : ''}<td>${esc(v[3])}</td><td>${v[2] + 1}. ${MOC[v[2]]}</td><td><span class="pill ${v[4].startsWith('Trễ') ? 'bad' : ''}">${v[4]}</span></td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--muted)">Chưa có việc nào.</p>'}`;
+  $('dnote').textContent = r.mo + (r.tien ? '' : ' Các cột giá trị hợp đồng và công nợ bị ẩn với vai trò này.'); }
+$('roles').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; draw(); } });
+$('rolecards').innerHTML = ROLE.map(r => `<div class="card"><h3>${esc(r.ten)}</h3><p>${esc(r.mo)}</p></div>`).join('');
+draw();
+</script>
 </body>
 </html>
