@@ -45,7 +45,7 @@ section{padding:52px 0}h2{font-size:25px;margin:0 0 6px;text-wrap:balance}.lead{
 .dbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--navy);color:#fff}.dbar b{font-size:14px}.tag{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:12px}
 .roles{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}.roles button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}.roles button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
 .dbody{display:grid;grid-template-columns:190px 1fr;min-height:360px}.dmenu{background:#f1f4f9;padding:12px;border-right:1px solid var(--line)}.dmenu div{padding:7px 10px;border-radius:8px;font-size:13.5px}.dmenu div.on{background:var(--panel);font-weight:600;box-shadow:0 0 0 1px var(--line)}.dmenu small{display:block;color:var(--muted);margin:0 10px 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.dmain{padding:16px;min-width:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.tile{border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);border-left:3px solid var(--brand)}.tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:21px;font-weight:700}.tile.r{border-left-color:var(--bad)}.tile.g{border-left-color:var(--ok)}.tile.a{border-left-color:var(--accent)}
+.dmain{padding:16px;min-width:0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}.tile{border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);border-left:3px solid var(--brand)}.tile .k{font-size:12px;color:var(--muted)}.tile .v{font-size:21px;font-weight:700}.tile.r{border-left-color:var(--bad)}.tile.g{border-left-color:var(--ok)}.tile.a{border-left-color:var(--accent)}
 .dmain h4{margin:14px 0 8px;font-size:14px}table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;font-size:12px}.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;background:#eef1f6;color:var(--ink)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.ok{background:#e3f5ec;color:var(--ok)}
 .note{font-size:12.5px;color:var(--muted);padding:10px 16px;border-top:1px solid var(--line);background:#fafbfd}
@@ -67,11 +67,14 @@ section{padding:52px 0}h2{font-size:25px;margin:0 0 6px;text-wrap:balance}.lead{
 @media (prefers-reduced-motion:reduce){.bt i,.segbar i{transition:none}}
 .step{padding:14px 12px}
 footer{padding:26px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.dtool{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:#fafbfd;font-size:13px}.dtool .dbtns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.dtool .msg{flex-basis:100%;margin:0}.dtool .msg:empty{display:none}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:7px}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.btn:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.todo li{display:grid;grid-template-columns:1fr auto auto}.todo .btn{white-space:nowrap}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a>
-<nav aria-label="Mục lục"><a href="#quy-trinh">Quy trình</a><a href="#mo-phong">Sau đăng nhập</a><a href="#goi">Bảng giá</a></nav>
+<nav aria-label="Mục lục"><a href="#quy-trinh">Quy trình</a><a href="#mo-phong">Dùng thử</a><a href="#goi">Bảng giá</a><a href="huong-dan.html">Hướng dẫn</a><a href="ctv.html">Cộng tác viên</a></nav>
 <span class="hacts"><span id="uchip" hidden></span><button class="btn" id="login" type="button">Đăng nhập</button><a class="btn pri" href="tel:0833892206">0833 892 206</a></span></div></header>
 <section id="lam-viec" hidden style="padding:28px 0 0"><div class="wrap"><div class="demo"><div class="dbar"><b id="wtitle">Khu vực làm việc</b><span class="tag" id="wrole"></span></div><div class="dmain" id="work" aria-live="polite"></div></div></div></section>
 
@@ -80,7 +83,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
     <div class="eyebrow">Trợ thủ đắc lực cho đội nhóm khám sức khỏe doanh nghiệp</div>
     <h1>Công cụ quản lý khám đoàn <em>thông minh</em> dành cho chủ phòng khám, bệnh viện</h1>
     <p>Quản lý trọn vòng đời một đoàn khám sức khỏe doanh nghiệp: từ lúc khách khai báo, ký hợp đồng, chuẩn bị và tổ chức khám, trả kết quả, đến nghiệm thu và thu tiền.</p>
-    <div class="acts"><a class="btn pri" href="#mo-phong">Xem mô phỏng sau đăng nhập</a><a class="btn" href="#quy-trinh">Xem quy trình</a></div>
+    <div class="acts"><a class="btn pri" href="#mo-phong">Dùng thử ngay</a><a class="btn" href="#quy-trinh">Xem quy trình</a></div>
   </div>
   <div class="hpics">
     <img class="p1" src="hero.jpg" width="1230" height="595" alt="Điều dưỡng cầm hồ sơ trao đổi với nhân viên doanh nghiệp trong ngày khám đoàn">
@@ -104,11 +107,12 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 </div></section>
 
 <section id="mo-phong" style="padding-top:0"><div class="wrap">
-  <h2>Sau khi đăng nhập: bảng điều hành theo đúng vai trò</h2>
-  <p class="lead">Chọn một vai trò để xem người đó thấy gì ngay sau khi đăng nhập. Đây là màn hình mô phỏng với số liệu mẫu, không phải số liệu thật.</p>
-  <div class="demo"><div class="dbar"><b id="dname"></b><span class="tag">Mô phỏng · số liệu mẫu</span></div>
-    <div class="roles" id="roles" role="group" aria-label="Chọn vai trò"></div>
-    <div class="dbody"><div class="dmenu" id="dmenu"></div><div class="dmain" id="dmain" aria-live="polite"></div></div>
+  <h2>Dùng thử: bảng điều hành và thao tác theo từng vị trí</h2>
+  <p class="lead">Chọn một vị trí trong chuỗi công việc khám đoàn, bấm "Xong" ở từng việc để thấy mốc của đoàn và số liệu đổi theo. Có thể nhập danh sách đoàn của chính anh chị theo biểu mẫu ví dụ.</p>
+  <div class="demo"><div class="dbar"><b id="dname"></b><span class="tag" id="dtag"></span></div>
+    <div class="dtool"><span id="dsrc"></span><span class="dbtns"><a class="btn sm" href="mau-nhap-doan.xlsx" download>Tải biểu mẫu ví dụ</a><label class="btn sm pri">Nhập dữ liệu đoàn<input type="file" id="dfile" accept=".xlsx,.xls,.csv" class="vh"></label><button class="btn sm" id="dreset" type="button">Làm lại từ đầu</button></span><span class="msg" id="dimp" role="status"></span></div>
+    <div class="roles" id="roles" role="group" aria-label="Chọn vị trí"></div>
+    <div class="dbody"><div class="dmenu" id="dmenu"></div><div class="dmain" id="dmain"></div></div>
     <div class="note" id="dnote"></div></div>
 </div></section>
 
@@ -122,57 +126,68 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 </div></section>
 <footer><div class="wrap">CRM B2B khám sức khỏe doanh nghiệp · Điện thoại 0833 892 206 · crm-b2b-pnk.pro</div></footer>
 
+<script src="khung.js"></script>
 <script>
-// Số liệu mẫu cho phần mô phỏng: tên doanh nghiệp và con số đều là giả định
-const MOC = ['Chốt hợp đồng', 'Đủ nhân sự', 'Đủ vật tư', 'Ngày khám', 'Trả kết quả', 'Nghiệm thu, thu tiền'];
-const DOAN = [
-  { ten: 'Công ty Mẫu An Phát', ngay: '28/12', sl: 120, nv: 'KD01', moc: 2, gt: 96, no: 96, tre: 1 },
-  { ten: 'Nhà máy Mẫu Bình Minh', ngay: '05/01', sl: 340, nv: 'KD02', moc: 0, gt: 255, no: 255, tre: 0 },
-  { ten: 'Công ty Mẫu Cát Tường', ngay: '19/12', sl: 45, nv: 'KD01', moc: 4, gt: 38, no: 38, tre: 2 },
-  { ten: 'Tập đoàn Mẫu Đông Á', ngay: '12/12', sl: 210, nv: 'KD03', moc: 5, gt: 168, no: 84, tre: 0 },
-  { ten: 'Công ty Mẫu Gia Hưng', ngay: '08/01', sl: 60, nv: 'KD02', moc: 1, gt: 48, no: 48, tre: 0 },
-  { ten: 'Trường Mẫu Hòa Bình', ngay: '02/12', sl: 80, nv: 'KD03', moc: 5, gt: 52, no: 0, tre: 0 }];
-const VIEC = [
-  ['Duyệt hợp đồng và chính sách giá', 'Giám đốc', 0, 'Nhà máy Mẫu Bình Minh', 'Còn 2 ngày'], ['Soạn và trình ký hợp đồng', 'Sale Admin', 0, 'Nhà máy Mẫu Bình Minh', 'Còn 2 ngày'],
-  ['Gửi danh sách người khám theo mẫu', 'Kinh doanh', 0, 'Nhà máy Mẫu Bình Minh', 'Còn 4 ngày'], ['Xác nhận bác sĩ, kỹ thuật viên', 'Hành chính', 1, 'Công ty Mẫu Gia Hưng', 'Còn 3 ngày'],
-  ['Khảo sát địa điểm, sơ đồ bàn khám', 'Điều dưỡng Setup', 1, 'Công ty Mẫu Gia Hưng', 'Còn 2 ngày'], ['Chuẩn bị vật tư, phiếu, ống mẫu', 'Điều dưỡng Setup', 2, 'Công ty Mẫu An Phát', 'Trễ 1 ngày'],
-  ['Nhắc lịch và hướng dẫn trước khám', 'Chăm sóc khách hàng', 2, 'Công ty Mẫu An Phát', 'Hạn hôm nay'], ['Trả kết quả cá nhân', 'Điều dưỡng hồ sơ', 4, 'Công ty Mẫu Cát Tường', 'Trễ 2 ngày'],
-  ['Hoàn thiện báo cáo tổng hợp', 'Điều dưỡng hồ sơ', 4, 'Công ty Mẫu Cát Tường', 'Trễ 1 ngày'], ['Gửi báo cáo cho doanh nghiệp', 'Kinh doanh', 4, 'Công ty Mẫu Cát Tường', 'Còn 1 ngày'],
-  ['Xuất hóa đơn', 'Kế toán', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 3 ngày'], ['Đối soát tiền về', 'Kế toán', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 10 ngày'],
-  ['Lập biên bản nghiệm thu', 'Sale Admin', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 1 ngày'], ['Gọi nhắc người có bất thường tái khám', 'Chăm sóc khách hàng', 5, 'Tập đoàn Mẫu Đông Á', 'Còn 2 ngày']];
-// Vai trò: tien = có thấy số tiền; pham = phạm vi đoàn; menu = các mục được vào
-const ROLE = [
-  { ten: 'Giám đốc (admin)', bp: 'Giám đốc', tien: 1, pham: 'all', menu: ['Bảng điều hành', 'Bảng việc', 'Đoàn khám', 'Nhập liệu', 'Tra cứu, tổng hợp', 'Tài khoản, phân quyền'], mo: 'Thấy toàn bộ: doanh thu, công nợ, tiến độ mọi đoàn, hiệu quả từng nhân viên. Là người duy nhất duyệt tài khoản và phân quyền.' },
-  { ten: 'Kinh doanh', bp: 'Kinh doanh', tien: 1, pham: 'nv', nv: 'KD01', menu: ['Bảng việc', 'Đoàn khám', 'Nhập liệu', 'Hiệu quả của tôi'], mo: 'Thấy các đoàn gắn mã nhân viên của mình, chỉ tiêu và kết quả cá nhân, việc phải làm với từng đoàn.' },
-  { ten: 'Sale Admin', bp: 'Sale Admin', tien: 1, pham: 'all', menu: ['Bảng việc', 'Đoàn khám', 'Xuất hồ sơ', 'Nhập liệu', 'Công nợ'], mo: 'Điều phối mọi đoàn: hợp đồng, lịch khám, nghiệm thu; phân công việc cho các bộ phận.' },
-  { ten: 'Kế toán', bp: 'Kế toán', tien: 1, pham: 'all', menu: ['Bảng việc', 'Doanh thu', 'Công nợ', 'Hóa đơn'], mo: 'Thấy doanh thu, công nợ, hóa đơn cần xuất và tiền về của mọi đoàn.' },
-  { ten: 'Chăm sóc khách hàng', bp: 'Chăm sóc khách hàng', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám'], mo: 'Thấy lịch đoàn và việc chăm sóc trước, sau khám. Không thấy số tiền.' },
-  { ten: 'Điều dưỡng Setup', bp: 'Điều dưỡng Setup', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám', 'Công suất'], mo: 'Thấy đoàn sắp khám, công suất và việc chuẩn bị vật tư, địa điểm. Không thấy số tiền.' },
-  { ten: 'Điều dưỡng hồ sơ', bp: 'Điều dưỡng hồ sơ', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám'], mo: 'Thấy việc hồ sơ, trả kết quả, báo cáo của từng đoàn. Không thấy số tiền.' },
-  { ten: 'Hành chính', bp: 'Hành chính', tien: 0, pham: 'all', menu: ['Bảng việc', 'Đoàn sắp khám', 'Công suất'], mo: 'Thấy việc nhân sự, xe, hậu cần cho đoàn. Không thấy số tiền.' }];
+// Phần dùng thử: số liệu mẫu hoặc dữ liệu người xem tự nhập; mọi thứ chỉ nằm trên trình duyệt, không gửi đi đâu.
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let cur = 0;
+const DAY = 864e5, T0 = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })(), dm = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+// Số liệu mẫu: tên doanh nghiệp và con số đều là giả định; ngày khám tính theo hôm nay để màn hình luôn có việc
+const MAU = [
+  { ten: 'Công ty Mẫu An Phát', off: 2, sl: 120, nv: 'KD01', gt: 96e6, no: 96e6, tre: ['V06'] },
+  { ten: 'Nhà máy Mẫu Bình Minh', off: 12, sl: 340, nv: 'KD02', gt: 255e6, no: 255e6 },
+  { ten: 'Công ty Mẫu Cát Tường', off: -6, sl: 45, nv: 'KD01', gt: 38e6, no: 38e6, tre: ['V13', 'V15'] },
+  { ten: 'Tập đoàn Mẫu Đông Á', off: -14, sl: 210, nv: 'KD03', gt: 168e6, no: 168e6, tre: ['V20'] },
+  { ten: 'Công ty Mẫu Gia Hưng', off: 5, sl: 60, nv: 'KD02', gt: 48e6, no: 48e6 },
+  { ten: 'Trường Mẫu Hòa Bình', off: -40, sl: 80, nv: 'KD03', gt: 52e6, no: 26e6 }];
+const due = (d, v) => Math.round((d.d - T0) / DAY) + v[4];
+// Việc coi như đã xong lúc mở: theo cột "Mốc hiện tại" nếu có, nếu không thì các việc đã qua hạn
+function mk(r) { const d = { ten: r.ten, d: r.d, sl: r.sl || 0, nv: r.nv || '', gt: r.gt || 0, no: r.no || 0, done: new Set() }; KHUNG.forEach(v => { if (r.moc ? v[3] < r.moc - 1 : (due(d, v) < 0 && !(r.tre || []).includes(v[0]))) d.done.add(v[0]); }); return d; }
+const mauRows = () => MAU.map(m => ({ ...m, d: new Date(+T0 + m.off * DAY) }));
+let S = { doan: mauRows().map(mk), src: 'mau' }, cur = 0, note = '';
+const mocOf = d => { const v = KHUNG.find(v => !d.done.has(v[0])); return v ? v[3] : 6; };
+const st = n => n < 0 ? 'Trễ ' + (-n) + ' ngày' : n ? 'Còn ' + n + ' ngày' : 'Hạn hôm nay';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Hiệu ứng khi mở: số chạy từ 0 lên, thanh biểu đồ dài dần
-function animate(root) { const fmt = (n, s) => Math.round(n).toLocaleString('vi-VN') + s; root.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n, s = el.dataset.s || ''; if (calm) { el.textContent = fmt(n, s); return; } const t0 = performance.now(), run = t => { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(n * e, s); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); });
-  requestAnimationFrame(() => requestAnimationFrame(() => { root.querySelectorAll('[data-w]').forEach(i => { i.style.width = i.dataset.w; }); root.querySelectorAll('[data-f]').forEach(i => { i.style.flexGrow = i.dataset.f; }); })); }
-function draw() { const r = ROLE[cur], ds = DOAN.filter(d => r.pham === 'all' || d.nv === r.nv), admin = cur === 0, vs = VIEC.filter(v => admin || v[1] === r.bp), late = vs.filter(v => v[4].startsWith('Trễ')).length, sum = k => ds.reduce((a, d) => a + d[k], 0);
+// Hiệu ứng khi mở: số chạy từ 0 lên, thanh biểu đồ dài dần; khi bấm thao tác thì đổi ngay, không chạy lại
+function animate(root, now) { const fmt = (n, s) => Math.round(n).toLocaleString('vi-VN') + s; root.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n, s = el.dataset.s || ''; if (calm || now) { el.textContent = fmt(n, s); return; } const t0 = performance.now(), run = t => { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(n * e, s); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); });
+  const set = () => { root.querySelectorAll('[data-w]').forEach(i => { i.style.width = i.dataset.w; }); root.querySelectorAll('[data-f]').forEach(i => { i.style.flexGrow = i.dataset.f; }); }; if (now) { root.querySelectorAll('[data-w]').forEach(i => { i.style.transition = 'none'; }); set(); } else requestAnimationFrame(() => requestAnimationFrame(set)); }
+function draw(now) { const r = ROLE[cur], admin = cur === 0, nv = (S.doan.find(d => d.nv) || {}).nv || '', ds = S.doan.filter(d => r.pham === 'all' || d.nv === nv), sum = k => ds.reduce((a, d) => a + d[k], 0);
+  // Việc đến lượt: đã trễ hoặc tới hạn trong 14 ngày tới
+  const vs = []; ds.forEach(d => KHUNG.forEach(v => { if (d.done.has(v[0]) || !(admin || v[2] === r.bp)) return; const n = due(d, v); if (n <= 14) vs.push({ d, v, n }); })); vs.sort((a, b) => a.n - b.n || a.v[3] - b.v[3]);
+  const late = vs.filter(x => x.n < 0).length, c = [['Trễ hạn', late, 'bad'], ['Hạn hôm nay', vs.filter(x => !x.n).length, 'warn'], ['Còn hạn', vs.filter(x => x.n > 0).length, 'ok']];
   $('roles').innerHTML = ROLE.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${esc(x.ten)}</button>`).join('');
-  $('dname').textContent = 'Đăng nhập với vai trò: ' + r.ten + (r.nv ? ' (mã ' + r.nv + ')' : '');
+  $('dname').textContent = 'Đăng nhập với vai trò: ' + r.ten + (r.pham === 'nv' && nv ? ' (mã ' + nv + ')' : '');
+  $('dtag').textContent = S.src === 'mau' ? 'Dùng thử · số liệu mẫu' : 'Dùng thử · dữ liệu anh chị nhập';
   $('dmenu').innerHTML = '<small>Menu của vai trò này</small>' + r.menu.map((m, i) => `<div class="${i ? '' : 'on'}">${esc(m)}</div>`).join('');
   const T = (k, n, cls, suf) => `<div class="tile ${cls || ''}"><div class="k">${k}</div><div class="v" data-n="${n}" data-s="${suf || ''}">0${suf || ''}</div></div>`;
-  const byMoc = MOC.map((m, i) => ds.filter(d => d.moc === i)), mx = Math.max(1, ...byMoc.map(x => x.length)), c = k => vs.filter(v => v[4].startsWith(k)).length, st = [['Trễ hạn', c('Trễ'), 'bad'], ['Hạn hôm nay', c('Hạn'), 'warn'], ['Còn hạn', c('Còn'), 'ok']];
-  const att = vs.slice().sort((a, b) => (b[4].startsWith('Trễ') - a[4].startsWith('Trễ')) || (b[4].startsWith('Hạn') - a[4].startsWith('Hạn'))).slice(0, 4);
-  $('dmain').innerHTML = `<div class="tiles">${T(r.pham === 'nv' ? 'Đoàn của tôi' : 'Đoàn đang theo dõi', ds.length)}${T('Người dự kiến khám', sum('sl'), 'a')}${T(admin ? 'Việc trễ toàn hệ thống' : 'Việc trễ của tôi', late, late ? 'r' : 'g')}${T(admin ? 'Việc đang mở' : 'Việc cần làm', vs.length)}${r.tien ? T('Giá trị hợp đồng', sum('gt'), 'g', ' triệu') + T('Công nợ', sum('no'), 'r', ' triệu') : ''}</div>
-  <div class="dgrid"><div class="pan"><h4>Đoàn theo mốc tiến độ</h4>${MOC.map((m, i) => `<div class="brow" title="${esc(byMoc[i].map(d => d.ten).join(', ') || 'Chưa có đoàn')}"><span>${i + 1}. ${m}</span><span class="bt"><i class="${byMoc[i].some(d => d.tre) ? 'late' : ''}" data-w="${byMoc[i].length / mx * 100}%"></i></span><b>${byMoc[i].length}</b></div>`).join('')}<div class="lg" style="margin-top:8px"><span style="--c:var(--brand)">Đúng tiến độ</span><span style="--c:var(--bad)">Có việc trễ</span></div></div>
-  <div class="pan"><h4>${admin ? 'Việc đang mở theo tình trạng' : 'Việc của ' + esc(r.bp) + ' theo tình trạng'}</h4><div class="segbar" role="img" aria-label="${st.map(x => x[0] + ' ' + x[1]).join(', ')}">${st.map(x => x[1] ? `<i class="s-${x[2]}" data-f="${x[1]}"></i>` : '').join('')}</div><div class="lg">${st.map(x => `<span style="--c:var(--${x[2]})">${x[0]}: <b>${x[1]}</b></span>`).join('')}</div>
-  <h4 style="margin-top:14px">Cần chú ý</h4>${att.length ? `<ul class="att">${att.map(v => `<li><span>${esc(v[0])}<small>${esc(v[3])}${admin ? ' · ' + esc(v[1]) : ''}</small></span><span class="pill ${v[4].startsWith('Trễ') ? 'bad' : ''}">${v[4]}</span></li>`).join('')}</ul>` : '<p style="color:var(--muted);margin:0">Chưa có việc nào.</p>'}</div></div>`;
-  animate($('dmain'));
-  $('dnote').textContent = r.mo + (r.tien ? '' : ' Các cột giá trị hợp đồng và công nợ bị ẩn với vai trò này.'); }
-$('roles').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; draw(); } });
+  const byMoc = MOC.map((m, i) => ds.filter(d => mocOf(d) === i)), xong = ds.filter(d => mocOf(d) === 6).length, mx = Math.max(1, ...byMoc.map(x => x.length)), treMoc = i => byMoc[i].some(d => KHUNG.some(v => !d.done.has(v[0]) && due(d, v) < 0));
+  $('dmain').innerHTML = `<div class="tiles">${T(r.pham === 'nv' ? 'Đoàn của tôi' : 'Đoàn đang theo dõi', ds.length)}${T('Người dự kiến khám', sum('sl'), 'a')}${T(admin ? 'Việc trễ toàn hệ thống' : 'Việc trễ của tôi', late, late ? 'r' : 'g')}${T('Việc cần làm trong 14 ngày', vs.length)}${r.tien ? T('Giá trị hợp đồng', sum('gt') / 1e6, 'g', ' triệu') + T('Công nợ', sum('no') / 1e6, 'r', ' triệu') : ''}</div>
+  <div class="dgrid"><div class="pan"><h4>Đoàn theo mốc tiến độ</h4>${MOC.map((m, i) => `<div class="brow" title="${esc(byMoc[i].map(d => d.ten).join(', ') || 'Chưa có đoàn')}"><span>${i + 1}. ${m}</span><span class="bt"><i class="${treMoc(i) ? 'late' : ''}" data-w="${byMoc[i].length / mx * 100}%"></i></span><b>${byMoc[i].length}</b></div>`).join('')}<div class="lg" style="margin-top:8px"><span style="--c:var(--brand)">Đúng tiến độ</span><span style="--c:var(--bad)">Có việc trễ</span>${xong ? `<span style="--c:var(--ok)">Đã hoàn tất: <b>${xong}</b> đoàn</span>` : ''}</div>
+  <h4 style="margin-top:14px">${admin ? 'Việc đến lượt theo tình trạng' : 'Việc của ' + esc(r.bp) + ' theo tình trạng'}</h4><div class="segbar" role="img" aria-label="${c.map(x => x[0] + ' ' + x[1]).join(', ')}">${c.map(x => x[1] ? `<i class="s-${x[2]}" data-f="${x[1]}"></i>` : '').join('')}</div><div class="lg">${c.map(x => `<span style="--c:var(--${x[2]})">${x[0]}: <b>${x[1]}</b></span>`).join('')}</div></div>
+  <div class="pan"><h4>Thử thao tác: ${admin ? 'việc đến lượt của mọi vị trí' : 'việc của ' + esc(r.bp)}</h4>${vs.length ? `<ul class="att todo">${vs.slice(0, 7).map(x => `<li><span>${esc(x.v[1])}<small>${esc(x.d.ten)} · khám ${dm(x.d.d)} · mốc ${x.v[3] + 1}${admin ? ' · ' + esc(x.v[2]) : ''}</small></span><span class="pill ${x.n < 0 ? 'bad' : ''}">${st(x.n)}</span><button class="btn sm" type="button" data-done="${S.doan.indexOf(x.d)}|${x.v[0]}" aria-label="Đánh dấu xong: ${esc(x.v[1])}, ${esc(x.d.ten)}">Xong</button></li>`).join('')}</ul>${vs.length > 7 ? `<p class="msg">Còn ${vs.length - 7} việc nữa, hiện dần khi các việc trên xong.</p>` : ''}` : `<p class="msg" style="margin:0">Không còn việc nào đến lượt. ${S.src === 'mau' ? 'Bấm "Làm lại từ đầu" để thử lại.' : ''}</p>`}<p class="msg" id="dlog" aria-live="polite">${note}</p></div></div>`;
+  animate($('dmain'), now);
+  $('dsrc').innerHTML = S.src === 'mau' ? 'Đang dùng <b>số liệu mẫu</b> (6 đoàn giả định).' : `Đang dùng <b>dữ liệu anh chị vừa nhập</b>: ${S.doan.length} đoàn. Dữ liệu chỉ nằm trên trình duyệt này, không gửi lên máy chủ.`;
+  $('dnote').textContent = r.mo + (r.tien ? '' : ' Các ô giá trị hợp đồng và công nợ bị ẩn với vai trò này.'); }
+$('roles').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; note = ''; draw(); } });
+// Thử thao tác: bấm Xong thì việc đóng lại, mốc của đoàn và các con số đổi theo
+$('dmain').addEventListener('click', e => { const b = e.target.closest('[data-done]'); if (!b) return; const [i, ma] = b.dataset.done.split('|'), d = S.doan[+i], truoc = mocOf(d), v = KHUNG.find(x => x[0] === ma); d.done.add(ma); const sau = mocOf(d);
+  note = `Đã xong: ${esc(v[1])}. ` + (sau !== truoc ? (sau === 6 ? `<b>${esc(d.ten)}</b> đã hoàn tất cả 6 mốc.` : `<b>${esc(d.ten)}</b> chuyển sang mốc ${sau + 1}: ${MOC[sau]}.`) : `${esc(d.ten)} vẫn ở mốc ${truoc + 1}, còn việc của vị trí khác chưa xong.`); draw(true); });
+// Nhập dữ liệu đoàn từ file theo biểu mẫu ví dụ
+const key = s => String(s ?? '').trim().toLowerCase(), numv = v => typeof v === 'number' ? v : (parseFloat(String(v ?? '').replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')) || 0);
+function toDate(v) { if (v instanceof Date && !isNaN(v)) { const d = new Date(+v + 12 * 36e5); d.setHours(0, 0, 0, 0); return d; } const m = String(v ?? '').trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/); if (!m) return null; const d = new Date(+m[3], m[2] - 1, +m[1]); return d.getMonth() === m[2] - 1 && d.getDate() === +m[1] ? d : null; }
+function csv(t) { const sep = (t.split(/\r?\n/)[0].match(/\t/) ? '\t' : (t.split(/\r?\n/)[0].split(';').length > t.split(/\r?\n/)[0].split(',').length ? ';' : ',')), out = []; let row = [], cell = '', q = false; for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; } else if (ch === '"') q = true; else if (ch === sep) { row.push(cell); cell = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cell); out.push(row); row = []; cell = ''; } else cell += ch; } if (cell || row.length) { row.push(cell); out.push(row); } return out; }
+function nhap(rows) { const hi = rows.findIndex(r => r.some(c => key(c).startsWith('tên')) && r.some(c => key(c).startsWith('ngày khám'))); if (hi < 0) return { loi: 'Không thấy dòng tiêu đề có cột "Tên công ty" và "Ngày khám". Hãy dùng đúng biểu mẫu ví dụ.' };
+  const H = rows[hi].map(key), ix = (...ks) => H.findIndex(h => ks.some(k => h.startsWith(k))), c = { ten: ix('tên'), d: ix('ngày khám'), sl: ix('số người', 'sl'), nv: ix('mã nv', 'mã nhân viên'), gt: ix('giá trị'), no: ix('công nợ'), moc: ix('mốc') }, ok = [], bo = [];
+  rows.slice(hi + 1).forEach((r, i) => { if (!r.some(x => String(x ?? '').trim())) return; const ten = String(r[c.ten] ?? '').trim(), d = toDate(r[c.d]), g = k => c[k] >= 0 ? r[c[k]] : ''; if (!ten || !d) { bo.push(hi + i + 2); return; } const moc = parseInt(g('moc')) || 0; ok.push({ ten: ten.slice(0, 120), d, sl: Math.max(0, Math.round(numv(g('sl')))), nv: String(g('nv') ?? '').trim().toUpperCase().slice(0, 12), gt: Math.max(0, numv(g('gt'))), no: Math.max(0, numv(g('no'))), moc: moc >= 1 && moc <= 6 ? moc : 0 }); });
+  return { ok: ok.slice(0, 500), bo, cat: ok.length > 500 }; }
+$('dfile').addEventListener('change', async e => { const f = e.target.files[0], m = $('dimp'); e.target.value = ''; if (!f) return; if (f.size > 5e6) { m.textContent = 'File lớn hơn 5 MB. Hãy tách bớt dòng rồi nhập lại.'; return; } m.textContent = 'Đang đọc file…';
+  try { let rows; if (/\.csv$|\.txt$/i.test(f.name)) rows = csv((await f.text()).replace(/^\uFEFF/, '')); else { if (!window.XLSX) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'xlsx.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: true }); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' }); }
+    const k = nhap(rows); if (k.loi) { m.textContent = k.loi; return; } if (!k.ok.length) { m.textContent = 'Không có dòng nào đủ tên công ty và ngày khám (ngày ghi dạng ngày/tháng/năm, ví dụ 05/01/2027).'; return; }
+    S = { doan: k.ok.map(mk), src: 'nhap' }; cur = 0; note = ''; m.textContent = `Đã nhập ${k.ok.length} đoàn từ "${f.name}".` + (k.bo.length ? ` Bỏ qua ${k.bo.length} dòng thiếu tên hoặc sai ngày khám (dòng ${k.bo.slice(0, 8).join(', ')}${k.bo.length > 8 ? '…' : ''}).` : '') + (k.cat ? ' Bản dùng thử chỉ nhận 500 dòng đầu.' : ''); draw(); }
+  catch (x) { m.textContent = 'Chưa đọc được file này. Hãy lưu lại theo biểu mẫu ví dụ (.xlsx hoặc .csv) rồi thử lại.'; } });
+$('dreset').addEventListener('click', () => { S = { doan: mauRows().map(mk), src: 'mau' }; note = ''; $('dimp').textContent = ''; draw(); });
 draw();
-// Chạy lại hiệu ứng lần đầu phần mô phỏng hiện ra trên màn hình
-if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { draw(); io.disconnect(); } }, { threshold: .25 }); io.observe($('dmain')); }
+// Chạy lại hiệu ứng lần đầu phần dùng thử hiện ra trên màn hình
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { draw(); io.disconnect(); } }, { threshold: .2 }); io.observe($('dmain')); }
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>

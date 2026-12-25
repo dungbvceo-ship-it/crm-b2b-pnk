@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cộng tác viên giới thiệu khách hàng</title>
+<meta name="description" content="Trang ghi nhận thông tin cộng tác viên giới thiệu khách hàng tới Phòng khám.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--panel:#fff;--ink:#1f2a3d;--muted:#63708a;--line:#e6eaf1;--brand:#2563eb;--navy:#14244a;--accent:#f26a21;--ok:#15803d;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+a{color:var(--brand)}.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--panel);box-shadow:0 1px 0 var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font-weight:700;color:var(--navy);text-decoration:none}.logo span{color:var(--accent)}
+.top{background:radial-gradient(700px 300px at 90% 0%,#24407e 0%,transparent 60%),var(--navy);color:#fff;padding:34px 0 30px}
+.top h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:10px 0 8px;text-wrap:balance}.top p{margin:0;color:#c9d5ee;max-width:60ch}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffc9a3;background:rgba(242,106,33,.16);border:1px solid rgba(242,106,33,.45);padding:5px 11px;border-radius:999px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding:0;list-style:none;counter-reset:s;font-size:13.5px}.steps li{counter-increment:s;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px}.steps li::before{content:counter(s) ". ";font-weight:700;color:#ffb27a}
+main{padding:22px 0 50px}
+fieldset{background:var(--panel);border:0;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 1px var(--line);padding:18px;margin:0 0 14px;min-width:0}
+legend{float:left;width:100%;font-weight:700;font-size:16px;color:var(--navy);margin:0 0 12px;padding:0}legend+*{clear:both}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13.5px;font-weight:500}label i{font-style:normal;color:var(--bad)}label small{display:block;font-weight:400;color:var(--muted);margin-top:4px}label>input,label>textarea{display:block;margin-top:5px}
+input,textarea{font:inherit;padding:10px 11px;border:1px solid #cfd6e2;border-radius:9px;background:#fff;color:var(--ink);width:100%}textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.full{grid-column:1/-1}
+.drop{border:1.5px dashed #b9c3d6;border-radius:12px;padding:16px;text-align:center;background:#fafbfd}.drop img{max-width:100%;max-height:320px;border-radius:8px;margin-top:10px;display:block;margin-inline:auto}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}.ck input{width:auto;margin-top:5px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}.btn[disabled]{opacity:.6;cursor:default}.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+.msg{font-size:14px;margin:10px 0 0}.msg.bad{color:var(--bad)}
+.done{background:var(--panel);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:26px 20px;text-align:center}.done h2{margin:0 0 6px;color:var(--ok)}.done code{font-size:18px;font-weight:700;background:#eef1f6;border-radius:8px;padding:4px 10px}
+.priv{font-size:13px;color:var(--muted)}
+footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a><a href="tel:0833892206">0833 892 206</a></div></header>
+<div class="top"><div class="wrap">
+  <span class="eyebrow">Dành cho cộng tác viên</span>
+  <h1>Ghi nhận khách hàng anh chị giới thiệu tới Phòng khám</h1>
+  <p>Điền một lần cho mỗi khách hàng. Thông tin được chuyển thẳng tới đầu mối của Phòng khám để liên hệ và ghi nhận công giới thiệu cho anh chị.</p>
+  <ol class="steps"><li>Thông tin của anh chị</li><li>Thông tin khách hàng</li><li>Ảnh tin nhắn đã báo đầu mối</li></ol>
+</div></div>
+<main><div class="wrap">
+<form id="f" novalidate>
+  <fieldset><legend>1. Thông tin cộng tác viên</legend>
+    <div class="g">
+      <label>Họ tên <i>*</i><input id="ctvTen" autocomplete="name" maxlength="80" required></label>
+      <label>Số điện thoại <i>*</i><input id="ctvSdt" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" required placeholder="09xx xxx xxx"></label>
+      <label>Mã số cộng tác viên <i>*</i><input id="ctvMa" maxlength="20" required placeholder="Ví dụ CTV012" autocapitalize="characters"><small>Mã do Phòng khám cấp cho anh chị.</small></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>2. Thông tin khách hàng được giới thiệu</legend>
+    <div class="g">
+      <label>Họ tên khách hàng<input id="khTen" maxlength="80"></label>
+      <label>Số điện thoại khách hàng<input id="khSdt" type="tel" inputmode="tel" maxlength="15"></label>
+      <label class="full">Triệu chứng hoặc tình trạng hiện tại <i>*</i><textarea id="trieuChung" maxlength="1000" required placeholder="Khách hàng đang gặp vấn đề gì, từ bao giờ"></textarea></label>
+      <label class="full">Nhu cầu <i>*</i><textarea id="nhuCau" maxlength="1000" required placeholder="Dịch vụ khách hàng muốn dùng: khám, xét nghiệm, chụp chiếu, gói khám…"></textarea></label>
+      <label>Ngày dự kiến sử dụng dịch vụ <i>*</i><input id="ngayDuKien" type="date" required></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>3. Ảnh chụp tin nhắn đã báo đầu mối Phòng khám</legend>
+    <div class="drop"><label for="anh" style="display:block;cursor:pointer"><b>Chọn ảnh chụp màn hình tin nhắn</b><br><small>Ảnh JPG hoặc PNG. Ảnh được thu nhỏ trước khi gửi.</small></label><input id="anh" type="file" accept="image/*" style="margin-top:10px"><img id="xem" alt="Ảnh tin nhắn đã chọn" hidden></div>
+  </fieldset>
+  <fieldset>
+    <label class="ck"><input id="dongY" type="checkbox" required><span>Khách hàng đã đồng ý để tôi chuyển các thông tin trên tới Phòng khám nhằm tư vấn và đặt lịch. <i style="color:var(--bad);font-style:normal">*</i></span></label>
+    <p class="priv">Thông tin sức khỏe là thông tin riêng tư. Chỉ quản trị viên của Phòng khám xem được nội dung anh chị gửi; trang này không hiển thị lại dữ liệu cho người khác.</p>
+    <button class="btn" id="gui" type="submit">Gửi thông tin giới thiệu</button>
+    <p class="msg" id="msg" role="status"></p>
+  </fieldset>
+</form>
+<div class="done" id="done" hidden><h2>Đã ghi nhận</h2><p>Mã ghi nhận của anh chị: <code id="ma"></code></p><p>Đầu mối Phòng khám sẽ liên hệ khách hàng. Anh chị giữ lại mã này để đối chiếu.</p><button class="btn alt" id="them" type="button">Giới thiệu thêm khách hàng khác</button></div>
+</div></main>
+<footer><div class="wrap">Cần hỗ trợ: 0833 892 206 · <a href="./">Về trang chủ</a></div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+  // Cấu hình công khai của ứng dụng web; quyền ghi, đọc do quy tắc Firestore quyết định (ai cũng gửi được, chỉ quản trị viên đọc được)
+  const cfg = { apiKey: 'AIzaSyA5iRIp60Q49U9xlx-5lSYaXrZFUSdtsN8', authDomain: 'b2b-crm-2027.firebaseapp.com', projectId: 'b2b-crm-2027', storageBucket: 'b2b-crm-2027.firebasestorage.app', messagingSenderId: '541553337724', appId: '1:541553337724:web:e76947d2313771733330f9' };
+  const $ = id => document.getElementById(id), msg = (t, bad) => { $('msg').textContent = t; $('msg').className = 'msg' + (bad ? ' bad' : ''); };
+  let db = null, anh = ''; try { firebase.initializeApp(cfg); db = firebase.firestore(); } catch (e) { }
+  // Nhớ thông tin cộng tác viên trên máy này để lần sau khỏi gõ lại
+  const KEEP = ['ctvTen', 'ctvSdt', 'ctvMa']; try { const s = JSON.parse(localStorage.getItem('ctv') || '{}'); KEEP.forEach(k => { if (s[k]) $(k).value = s[k]; }); } catch (e) { }
+  const t = new Date(); $('ngayDuKien').min = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  // Thu nhỏ ảnh về tối đa 1400 điểm ảnh và dưới khoảng 700 KB để lưu kèm bản ghi
+  async function nen(file) { const url = URL.createObjectURL(file); try { const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); let side = 1400, q = .78, out = ''; for (let n = 0; n < 6; n++) { const k = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q); if (out.length < 900000) return out; side *= .8; q -= .08; } return out.length < 1000000 ? out : ''; } finally { URL.revokeObjectURL(url); } }
+  $('anh').addEventListener('change', async e => { const f = e.target.files[0]; anh = ''; $('xem').hidden = true; if (!f) return; if (!f.type.startsWith('image/')) { msg('File vừa chọn không phải ảnh.', true); e.target.value = ''; return; } try { anh = await nen(f); if (!anh) throw 0; $('xem').src = anh; $('xem').hidden = false; msg(''); } catch (x) { msg('Chưa đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG khác.', true); e.target.value = ''; } });
+  const v = id => $(id).value.trim();
+  $('f').addEventListener('submit', async e => { e.preventDefault();
+    const need = [['ctvTen', 'họ tên cộng tác viên'], ['ctvSdt', 'số điện thoại cộng tác viên'], ['ctvMa', 'mã số cộng tác viên'], ['trieuChung', 'triệu chứng'], ['nhuCau', 'nhu cầu'], ['ngayDuKien', 'ngày dự kiến sử dụng dịch vụ']], miss = need.find(n => !v(n[0]));
+    if (miss) { msg('Còn thiếu ' + miss[1] + '.', true); $(miss[0]).focus(); return; }
+    const sdt = s => s.replace(/[\s.\-()]/g, ''), okSdt = s => /^(\+?84|0)\d{8,10}$/.test(sdt(s));
+    if (!okSdt(v('ctvSdt'))) { msg('Số điện thoại cộng tác viên chưa đúng. Ví dụ: 0912 345 678.', true); $('ctvSdt').focus(); return; }
+    if (v('khSdt') && !okSdt(v('khSdt'))) { msg('Số điện thoại khách hàng chưa đúng. Có thể để trống nếu chưa có.', true); $('khSdt').focus(); return; }
+    if (!$('dongY').checked) { msg('Cần xác nhận khách hàng đã đồng ý chuyển thông tin.', true); $('dongY').focus(); return; }
+    if (!db) { msg('Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi tải lại trang.', true); return; }
+    const b = $('gui'); b.disabled = true; msg('Đang gửi…');
+    try { const ref = db.collection('ctv').doc(), at = firebase.firestore.FieldValue.serverTimestamp(), bt = db.batch();
+      bt.set(ref, { ctvTen: v('ctvTen'), ctvSdt: sdt(v('ctvSdt')), ctvMa: v('ctvMa').toUpperCase(), khTen: v('khTen'), khSdt: sdt(v('khSdt')), trieuChung: v('trieuChung'), nhuCau: v('nhuCau'), ngayDuKien: v('ngayDuKien'), coAnh: !!anh, tt: 'Mới', at });
+      if (anh) bt.set(db.collection('ctv_anh').doc(ref.id), { anh, at });
+      await bt.commit();
+      try { localStorage.setItem('ctv', JSON.stringify(Object.fromEntries(KEEP.map(k => [k, v(k)])))); } catch (x) { }
+      $('ma').textContent = ref.id.slice(0, 6).toUpperCase(); $('f').hidden = true; $('done').hidden = false; $('done').scrollIntoView({ block: 'center' }); }
+    catch (x) { msg('Chưa gửi được' + (x && x.code ? ' (mã lỗi: ' + x.code + ')' : '') + '. Thông tin anh chị vừa điền vẫn còn nguyên, hãy thử gửi lại.', true); }
+    b.disabled = false; });
+  $('them').addEventListener('click', () => { ['khTen', 'khSdt', 'trieuChung', 'nhuCau', 'ngayDuKien'].forEach(k => { $(k).value = ''; }); $('anh').value = ''; anh = ''; $('xem').hidden = true; $('dongY').checked = false; msg(''); $('done').hidden = true; $('f').hidden = false; $('khTen').focus(); });
+})();
+</script>
+</body>
+</html>

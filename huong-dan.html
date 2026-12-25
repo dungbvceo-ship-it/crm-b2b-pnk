@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng và mô tả vị trí công việc · CRM B2B khám sức khỏe doanh nghiệp</title>
+<meta name="description" content="Sách hướng dẫn sử dụng CRM B2B khám sức khỏe doanh nghiệp và bảng mô tả 8 vị trí công việc trong chuỗi khám đoàn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--paper:#fffdf9;--ink:#1f2a3d;--muted:#63708a;--line:#e3e0d8;--brand:#2563eb;--navy:#14244a;--accent:#f26a21;--ok:#15803d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif}
+a{color:var(--brand)}
+.bar{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 #e6eaf1;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;flex-wrap:wrap}
+.logo{font-weight:700;color:var(--navy);text-decoration:none}.logo span{color:var(--accent)}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;border:1px solid #d5dbe6;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,.toc a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;max-width:1160px;margin:0 auto;padding:26px 18px 60px}
+.toc{position:sticky;top:76px;align-self:start;font-size:14.5px}.toc h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:c}.toc a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none}.toc li:not(:first-child) a::before{counter-increment:c;content:counter(c);color:var(--muted);min-width:1.2em;font-variant-numeric:tabular-nums}
+.toc a[aria-current="true"]{background:#fff;font-weight:600;box-shadow:0 0 0 1px #dfe4ee}.toc a[aria-current="true"]::before{color:var(--accent)}
+.page{background:var(--paper);border-radius:6px 14px 14px 6px;box-shadow:0 1px 2px rgba(16,24,40,.08),0 18px 40px rgba(16,24,40,.10),inset 5px 0 0 var(--navy);padding:54px clamp(22px,6vw,70px) 40px;min-height:74vh}
+.page[hidden]{display:none}
+.kick{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(28px,4.5vw,38px);line-height:1.2;margin:6px 0 18px;color:var(--navy);text-wrap:balance}
+h3{font-size:17px;margin:26px 0 6px;color:var(--navy)}p{margin:0 0 12px;max-width:68ch}ul,ol.n{margin:0 0 14px;padding-left:22px;max-width:68ch}li{margin:3px 0}
+.lead{font-family:Lora,Georgia,serif;font-style:italic;font-size:18.5px;color:#3a4763;margin-bottom:20px}
+.cover{background:radial-gradient(700px 360px at 90% 0%,#24407e 0%,transparent 60%),var(--navy);color:#fff;box-shadow:0 18px 40px rgba(16,24,40,.22);display:flex;flex-direction:column;justify-content:center}
+.cover h1{color:#fff;font-size:clamp(32px,6vw,50px)}.cover .kick{color:#ffc9a3}.cover p{color:#c9d5ee}.cover .meta{margin-top:40px;font-size:14px;color:#aebcdc;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+.tip{background:#fff4ec;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0;max-width:68ch}.tip b{color:#9a3d09}
+.tw{overflow-x:auto;margin:10px 0 18px}table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}th,td{text-align:left;vertical-align:top;padding:9px 11px;border:1px solid var(--line)}th{background:#f3f1ea;font-weight:600;font-size:13.5px}td.c{white-space:nowrap}
+.pos{border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px 20px;margin:0 0 16px;break-inside:avoid}.pos h3{margin:0 0 4px;font-size:19px}.pos .mt{color:#3a4763;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:0;list-style:none;font-size:13px}.chips li{background:#eef1f6;border-radius:999px;padding:2px 10px;margin:0}.chips li.no{background:#fdecea;color:#b42318}.chips li.yes{background:#e3f5ec;color:var(--ok)}
+.star{color:var(--accent);font-weight:700}
+.pager{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}.pager span{font-size:13.5px;color:var(--muted)}
+footer{max-width:1160px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:13.5px}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.pager{flex-wrap:wrap}.toc{position:static}.toc ol{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}.toc a{white-space:nowrap}.page{padding-top:34px}}
+@media print{.bar,.toc,.pager,footer{display:none}body{background:#fff;font-size:11.5pt}.shell{display:block;padding:0;max-width:none}.page,.page[hidden]{display:block!important;box-shadow:none;border-radius:0;min-height:0;padding:0 0 10mm;break-after:page;background:#fff}.cover{min-height:240mm;padding:20mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:16mm}}
+</style>
+</head>
+<body>
+<div class="bar"><a class="logo" href="./">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a><span><button class="btn" type="button" id="in">In hoặc lưu PDF</button> <a class="btn pri" href="./#mo-phong">Dùng thử</a></span></div>
+<div class="shell">
+<nav class="toc" aria-label="Mục lục"><h2>Mục lục</h2><ol id="toc"></ol></nav>
+<main id="book">
+
+<article class="page cover" data-t="Bìa">
+  <div class="kick">Sách hướng dẫn · Bản 1.0 · Tháng 12/2026</div>
+  <h1>Hướng dẫn sử dụng và mô tả vị trí công việc</h1>
+  <p class="lead" style="color:#e3e9f7">CRM B2B khám sức khỏe doanh nghiệp: trợ thủ đắc lực cho đội nhóm khám đoàn.</p>
+  <p>Dành cho chủ phòng khám, bệnh viện và từng người trong chuỗi công việc khám đoàn: Giám đốc, Kinh doanh, Sale Admin, Kế toán, Chăm sóc khách hàng, Điều dưỡng và Hành chính.</p>
+  <div class="meta">crm-b2b-pnk.pro · Hỗ trợ: 0833 892 206</div>
+</article>
+
+<article class="page" data-t="Bức tranh chung" hidden>
+  <div class="kick">Chương 1</div><h1>Bức tranh chung</h1>
+  <p class="lead">Một đoàn khám có hàng chục đầu việc do nhiều bộ phận cùng làm. CRM giúp mỗi người biết việc của mình, và người điều hành biết đoàn nào đang kẹt ở đâu.</p>
+  <h3>CRM này làm gì</h3>
+  <ul><li>Theo dõi từng đoàn khám qua <b>6 mốc</b>, từ chốt hợp đồng đến thu đủ tiền.</li><li>Tự sinh danh sách <b>33 đầu việc</b> cho mỗi đoàn, hạn tính theo ngày khám.</li><li>Giao việc theo <b>8 vị trí</b>; mỗi vị trí chỉ thấy phần mình cần.</li><li>Tổng hợp số liệu cho lãnh đạo: số đoàn, số người khám, giá trị hợp đồng, công nợ, việc trễ.</li></ul>
+  <h3>Trang web hiện có những gì</h3>
+  <div class="tw"><table><thead><tr><th>Khu vực</th><th>Ai dùng</th><th>Làm được gì</th></tr></thead><tbody>
+    <tr><td>Dùng thử trên trang chủ</td><td>Mọi người</td><td>Chọn một vị trí, bấm "Xong" từng việc để xem mốc và số liệu đổi theo; nhập thử danh sách đoàn của mình. Dữ liệu chỉ nằm trên trình duyệt.</td></tr>
+    <tr><td>Khu vực làm việc sau đăng nhập</td><td>Tài khoản đã được duyệt</td><td>Xem số liệu tổng hợp và danh sách đoàn theo đúng phạm vi của vai trò.</td></tr>
+    <tr><td>Quản trị</td><td>Giám đốc (admin)</td><td>Duyệt tài khoản, cấp vai trò và mã nhân viên; nạp dữ liệu gốc; xem bản ghi cộng tác viên giới thiệu.</td></tr>
+    <tr><td>Trang cộng tác viên</td><td>Cộng tác viên</td><td>Ghi nhận khách hàng giới thiệu tới Phòng khám, kèm ảnh tin nhắn đã báo đầu mối.</td></tr>
+  </tbody></table></div>
+  <div class="tip"><b>Lưu ý:</b> thao tác đánh dấu việc xong hiện có ở phần Dùng thử. Khu vực làm việc sau đăng nhập ở bản này mới hiển thị số liệu tổng hợp và danh sách đoàn.</div>
+</article>
+
+<article class="page" data-t="Sáu mốc của một đoàn khám" hidden>
+  <div class="kick">Chương 2</div><h1>Sáu mốc của một đoàn khám</h1>
+  <p class="lead">Mốc của đoàn là mốc sớm nhất còn việc chưa xong. Làm xong hết việc của một mốc, đoàn tự chuyển sang mốc kế tiếp.</p>
+  <div class="tw"><table><thead><tr><th>Mốc</th><th>Thời điểm</th><th>Số việc</th><th>Vị trí tham gia</th></tr></thead><tbody id="tmoc"></tbody></table></div>
+  <h3>Cách đọc hạn của một việc</h3>
+  <ul><li><b>Còn n ngày</b>: việc chưa tới hạn.</li><li><b>Hạn hôm nay</b>: cần xong trong ngày.</li><li><b>Trễ n ngày</b>: đã quá hạn, hiện màu đỏ ở cả bảng việc của người phụ trách và bảng điều hành của Giám đốc.</li></ul>
+  <div class="tip"><b>Về hạn mặc định:</b> các hạn trong sách là khung khởi đầu. Mỗi đơn vị nên rà lại theo quy trình thực tế của mình trước khi áp dụng.</div>
+</article>
+
+<article class="page" data-t="Bắt đầu sử dụng" hidden>
+  <div class="kick">Chương 3</div><h1>Bắt đầu sử dụng</h1>
+  <h3>Đăng nhập lần đầu</h3>
+  <ol class="n"><li>Mở <b>crm-b2b-pnk.pro</b>, bấm <b>Đăng nhập</b> ở góc trên bên phải.</li><li>Chọn tài khoản Google (Gmail) của anh chị. Nếu trình duyệt chặn cửa sổ đăng nhập, hãy cho phép cửa sổ bật lên rồi bấm lại.</li><li>Điền họ tên, công ty, vai trò đề nghị rồi bấm <b>Gửi thông tin đăng ký</b>.</li><li>Chờ quản trị viên duyệt. Khi được duyệt, lần đăng nhập sau sẽ thấy khu vực làm việc.</li></ol>
+  <h3>Quản trị viên duyệt tài khoản</h3>
+  <ol class="n"><li>Đăng nhập bằng tài khoản quản trị, mở mục <b>Cấp quyền tài khoản</b>.</li><li>Chọn vai trò cho từng người. Với Kinh doanh, ghi thêm <b>Mã NV</b> (ví dụ KD01) và tên sale đúng như trong dữ liệu đoàn.</li><li>Bấm <b>Duyệt</b>. Muốn dừng quyền của ai, bấm <b>Khóa</b>.</li></ol>
+  <h3>Vì sao cần mã nhân viên</h3>
+  <p>Mỗi đoàn gắn với mã của người kinh doanh phụ trách. Người có vai trò Kinh doanh chỉ thấy các đoàn mang mã của mình; các vai trò khác thấy mọi đoàn nhưng có thể không thấy số tiền.</p>
+</article>
+
+<article class="page" data-t="Thao tác hằng ngày theo vị trí" hidden>
+  <div class="kick">Chương 4</div><h1>Thao tác hằng ngày theo vị trí</h1>
+  <p class="lead">Mỗi sáng, mỗi người chỉ cần trả lời một câu: hôm nay việc nào của tôi đến hạn hoặc đã trễ.</p>
+  <h3>Thử ngay trên trang chủ</h3>
+  <ol class="n"><li>Vào mục <b>Dùng thử</b>, chọn vị trí của anh chị ở hàng nút phía trên.</li><li>Xem bốn ô số liệu: số đoàn, số người dự kiến khám, việc trễ, việc cần làm trong 14 ngày.</li><li>Ở khung <b>Thử thao tác</b>, bấm <b>Xong</b> cho việc vừa hoàn thành. Dòng thông báo bên dưới cho biết đoàn có chuyển mốc hay còn chờ vị trí khác.</li><li>Đổi sang vị trí khác để thấy cùng một đoàn nhưng mỗi người nhìn một phần việc khác nhau.</li><li>Bấm <b>Làm lại từ đầu</b> để trả về số liệu mẫu.</li></ol>
+  <h3>Thói quen nên có</h3>
+  <ul><li>Xong việc nào, đánh dấu ngay việc đó; đừng dồn cuối ngày.</li><li>Việc có dấu <span class="star">★</span> trong bảng mô tả vị trí là việc quan trọng: trễ việc này thì cả đoàn bị chậm.</li><li>Thấy việc của vị trí khác đang chặn đoàn, nhắn thẳng người phụ trách thay vì chờ.</li></ul>
+</article>
+
+<article class="page" data-t="Nhập dữ liệu đoàn" hidden>
+  <div class="kick">Chương 5</div><h1>Nhập dữ liệu đoàn</h1>
+  <h3>Nhập thử bằng biểu mẫu ví dụ</h3>
+  <ol class="n"><li>Ở mục Dùng thử, bấm <b>Tải biểu mẫu ví dụ</b> (<a href="mau-nhap-doan.xlsx" download>mau-nhap-doan.xlsx</a>).</li><li>Xóa sáu dòng ví dụ, ghi danh sách đoàn của anh chị. Giữ nguyên dòng tiêu đề.</li><li>Bấm <b>Nhập dữ liệu đoàn</b>, chọn file vừa lưu (.xlsx hoặc .csv).</li><li>Màn hình dùng thử chạy trên dữ liệu vừa nhập. Dữ liệu không được gửi lên máy chủ và mất khi tải lại trang.</li></ol>
+  <div class="tw"><table><thead><tr><th>Cột</th><th>Bắt buộc</th><th>Cách ghi</th></tr></thead><tbody>
+    <tr><td>Tên công ty</td><td>Có</td><td>Tên doanh nghiệp của đoàn khám</td></tr>
+    <tr><td>Ngày khám</td><td>Có</td><td>ngày/tháng/năm, ví dụ 05/01/2027</td></tr>
+    <tr><td>Số người</td><td>Không</td><td>Số người dự kiến khám</td></tr>
+    <tr><td>Mã NV</td><td>Không</td><td>Mã nhân viên kinh doanh phụ trách, ví dụ KD01</td></tr>
+    <tr><td>Giá trị hợp đồng (VNĐ)</td><td>Không</td><td>Ghi bằng đồng, không kèm đơn vị</td></tr>
+    <tr><td>Công nợ (VNĐ)</td><td>Không</td><td>Số tiền còn phải thu</td></tr>
+    <tr><td>Mốc hiện tại (1-6)</td><td>Không</td><td>Để trống thì hệ thống tạm coi việc đã qua hạn là đã xong</td></tr>
+  </tbody></table></div>
+  <h3>Nạp dữ liệu gốc (quản trị viên)</h3>
+  <p>Sau khi đăng nhập bằng tài khoản quản trị, mở mục <b>Dữ liệu gốc</b>, sao chép cả bảng Sổ đoàn kể cả dòng tiêu đề rồi dán vào ô nhập và bấm <b>Nạp dữ liệu gốc</b>. Đoàn trùng mã sẽ được ghi đè.</p>
+</article>
+
+<article class="page" data-t="Cộng tác viên giới thiệu khách hàng" hidden>
+  <div class="kick">Chương 6</div><h1>Cộng tác viên giới thiệu khách hàng</h1>
+  <h3>Cộng tác viên</h3>
+  <ol class="n"><li>Mở <a href="ctv.html">crm-b2b-pnk.pro/ctv.html</a> trên điện thoại hoặc máy tính, không cần đăng nhập.</li><li>Điền họ tên, số điện thoại và mã số cộng tác viên. Máy sẽ nhớ ba ô này cho lần sau.</li><li>Điền thông tin khách hàng: triệu chứng, nhu cầu, ngày dự kiến sử dụng dịch vụ.</li><li>Đính kèm ảnh chụp tin nhắn đã báo đầu mối Phòng khám.</li><li>Xác nhận khách hàng đã đồng ý chuyển thông tin, bấm gửi và lưu lại mã ghi nhận.</li></ol>
+  <h3>Quản trị viên</h3>
+  <ul><li>Mở mục <b>Cộng tác viên giới thiệu</b> trong khu vực làm việc để xem bản ghi, xem ảnh và cập nhật tình trạng: Mới, Đã liên hệ, Đã đặt lịch, Đã sử dụng dịch vụ, Không thành.</li><li>Bấm <b>Tải file dữ liệu (.csv)</b> để lấy toàn bộ bản ghi, mở bằng Excel để đối soát công giới thiệu.</li></ul>
+  <div class="tip"><b>Bảo mật:</b> triệu chứng và nhu cầu khám là thông tin sức khỏe. Chỉ tài khoản quản trị đọc được; chỉ chuyển cho người trực tiếp tư vấn khách hàng.</div>
+</article>
+
+<article class="page" data-t="Bảng mô tả vị trí công việc" hidden>
+  <div class="kick">Chương 7</div><h1>Bảng mô tả vị trí công việc</h1>
+  <p class="lead">Tám vị trí, mỗi vị trí một trang việc rõ ràng: làm gì, ở mốc nào, hạn bao giờ, được thấy gì.</p>
+  <div class="tw"><table><thead><tr><th>Vị trí</th><th>Phạm vi đoàn</th><th>Thấy số tiền</th><th>Số đầu việc</th></tr></thead><tbody id="tvt"></tbody></table></div>
+  <div id="pos"></div>
+  <p><span class="star">★</span> Việc quan trọng: trễ việc này thì cả đoàn bị chậm. Hạn ghi theo ngày khám: "trước 3 ngày" nghĩa là phải xong chậm nhất 3 ngày trước ngày khám.</p>
+</article>
+
+<article class="page" data-t="Câu hỏi thường gặp" hidden>
+  <div class="kick">Chương 8</div><h1>Câu hỏi thường gặp</h1>
+  <h3>Tôi đăng nhập rồi nhưng chỉ thấy chữ "Chờ duyệt"?</h3><p>Tài khoản mới cần quản trị viên duyệt và cấp vai trò. Hãy gửi thông tin đăng ký rồi báo quản trị viên.</p>
+  <h3>Vì sao tôi không thấy giá trị hợp đồng và công nợ?</h3><p>Chỉ Giám đốc, Kinh doanh, Sale Admin và Kế toán thấy số tiền. Các vị trí vận hành chỉ thấy lịch và việc.</p>
+  <h3>Tôi là Kinh doanh, sao không thấy đoàn của đồng nghiệp?</h3><p>Vai trò Kinh doanh chỉ thấy đoàn gắn mã nhân viên của mình. Nếu thiếu đoàn, nhờ quản trị viên kiểm tra mã NV của đoàn đó.</p>
+  <h3>Dữ liệu tôi nhập ở phần Dùng thử có bị lưu lại không?</h3><p>Không. Dữ liệu chỉ nằm trên trình duyệt của anh chị và mất khi tải lại trang.</p>
+  <h3>File nhập báo sai ngày khám?</h3><p>Ghi ngày theo dạng ngày/tháng/năm, ví dụ 05/01/2027, và giữ nguyên dòng tiêu đề của biểu mẫu.</p>
+  <h3>Cần hỗ trợ thêm?</h3><p>Gọi 0833 892 206.</p>
+</article>
+
+<div class="pager"><button class="btn" id="prev" type="button">‹ Trang trước</button><span id="pos-n" aria-live="polite"></span><button class="btn pri" id="next" type="button">Trang sau ›</button></div>
+</main>
+</div>
+<footer>CRM B2B khám sức khỏe doanh nghiệp · crm-b2b-pnk.pro · 0833 892 206</footer>
+<script src="khung.js"></script>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const han = n => n < 0 ? 'Trước ' + (-n) + ' ngày' : n ? 'Sau ' + n + ' ngày' : 'Trong ngày khám';
+// Bảng 6 mốc và bảng mô tả vị trí sinh từ cùng một khung việc với phần Dùng thử
+$('tmoc').innerHTML = MOC.map((m, i) => { const vs = KHUNG.filter(v => v[3] === i); return `<tr><td><b>${i + 1}. ${m}</b></td><td>${MOC_KHI[i]}</td><td>${vs.length}</td><td>${[...new Set(vs.map(v => v[2]))].join(', ')}</td></tr>`; }).join('');
+$('tvt').innerHTML = ROLE.map(r => `<tr><td><b>${esc(r.bp)}</b></td><td>${r.pham === 'nv' ? 'Đoàn gắn mã của mình' : 'Mọi đoàn'}</td><td>${r.tien ? 'Có' : 'Không'}</td><td>${KHUNG.filter(v => v[2] === r.bp).length}</td></tr>`).join('');
+$('pos').innerHTML = ROLE.map(r => { const vs = KHUNG.filter(v => v[2] === r.bp); return `<section class="pos"><h3>${esc(r.bp)}</h3><p class="mt">${esc(r.mt)}</p><ul class="chips"><li>${r.pham === 'nv' ? 'Thấy đoàn gắn mã của mình' : 'Thấy mọi đoàn'}</li><li class="${r.tien ? 'yes' : 'no'}">${r.tien ? 'Thấy số tiền' : 'Không thấy số tiền'}</li>${r.menu.map(m => `<li>${esc(m)}</li>`).join('')}</ul><div class="tw"><table><thead><tr><th>Mốc</th><th>Đầu việc</th><th>Hạn</th></tr></thead><tbody>${vs.map(v => `<tr><td class="c">${v[3] + 1}. ${MOC[v[3]]}</td><td>${v[5] ? '<span class="star" title="Việc quan trọng">★</span> ' : ''}${esc(v[1])}</td><td class="c">${han(v[4])}</td></tr>`).join('')}</tbody></table></div></section>`; }).join('');
+// Lật trang như sách: mỗi lần một chương; khi in thì ra đủ mọi chương
+const pages = [...document.querySelectorAll('.page')]; let cur = 0;
+$('toc').innerHTML = pages.map((p, i) => `<li><a href="#p${i}" data-i="${i}">${esc(p.dataset.t)}</a></li>`).join('');
+function go(i, focus) { cur = Math.max(0, Math.min(pages.length - 1, i)); pages.forEach((p, k) => { p.hidden = k !== cur; }); document.querySelectorAll('#toc a').forEach((a, k) => a.setAttribute('aria-current', k === cur)); $('prev').disabled = !cur; $('next').disabled = cur === pages.length - 1; $('pos-n').textContent = 'Trang ' + (cur + 1) + '/' + pages.length; history.replaceState(null, '', '#p' + cur); if (focus) { window.scrollTo({ top: 0 }); const h = pages[cur].querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+$('toc').addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (a) { e.preventDefault(); go(+a.dataset.i, true); } });
+$('prev').addEventListener('click', () => go(cur - 1, true)); $('next').addEventListener('click', () => go(cur + 1, true));
+document.addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
+$('in').addEventListener('click', () => window.print());
+go(parseInt((location.hash.match(/^#p(\d+)$/) || [])[1]) || 0);
+</script>
+</body>
+</html>

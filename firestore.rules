@@ -14,5 +14,27 @@ service cloud.firestore {
       allow read: if isAdmin() || (approved() && (me().role != 'Kinh doanh' || resource.data.maNV == me().maNV));
       allow write: if isAdmin();
     }
+      // Cộng tác viên giới thiệu khách hàng: ai cũng gửi được một bản ghi mới, chỉ quản trị viên đọc và cập nhật
+    match /ctv/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['ctvTen','ctvSdt','ctvMa','khTen','khSdt','trieuChung','nhuCau','ngayDuKien','coAnh','tt','at'])
+        && request.resource.data.ctvTen is string && request.resource.data.ctvTen.size() > 0 && request.resource.data.ctvTen.size() <= 80
+        && request.resource.data.ctvSdt is string && request.resource.data.ctvSdt.size() >= 9 && request.resource.data.ctvSdt.size() <= 15
+        && request.resource.data.ctvMa is string && request.resource.data.ctvMa.size() > 0 && request.resource.data.ctvMa.size() <= 20
+        && request.resource.data.khTen is string && request.resource.data.khTen.size() <= 80
+        && request.resource.data.khSdt is string && request.resource.data.khSdt.size() <= 15
+        && request.resource.data.trieuChung is string && request.resource.data.trieuChung.size() > 0 && request.resource.data.trieuChung.size() <= 1000
+        && request.resource.data.nhuCau is string && request.resource.data.nhuCau.size() > 0 && request.resource.data.nhuCau.size() <= 1000
+        && request.resource.data.ngayDuKien is string && request.resource.data.ngayDuKien.size() == 10
+        && request.resource.data.coAnh is bool
+        && request.resource.data.tt == 'Mới'
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+    match /ctv_anh/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['anh','at'])
+        && request.resource.data.anh is string && request.resource.data.anh.size() < 1000000
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+    }
   }
 }
