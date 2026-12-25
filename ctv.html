@@ -36,7 +36,7 @@ footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="./">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a><a href="tel:0833892206">0833 892 206</a></div></header>
+<header><div class="wrap"><a class="logo tenpk" href="./">CRM B2B khám sức khỏe doanh nghiệp</a><a id="hphone" href="tel:0833892206">0833 892 206</a></div></header>
 <div class="top"><div class="wrap">
   <span class="eyebrow">Dành cho cộng tác viên</span>
   <h1>Ghi nhận khách hàng anh chị giới thiệu tới <span class="tenpk">Phòng khám</span></h1>
@@ -74,7 +74,7 @@ footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
 </form>
 <div class="done" id="done" hidden><h2>Đã ghi nhận</h2><p>Mã ghi nhận của anh chị: <code id="ma"></code></p><p>Đầu mối Phòng khám sẽ liên hệ khách hàng. Anh chị giữ lại mã này để đối chiếu.</p><button class="btn alt" id="them" type="button">Giới thiệu thêm khách hàng khác</button></div>
 </div></main>
-<footer><div class="wrap">Cần hỗ trợ: 0833 892 206 · <a href="./">Về trang chủ</a></div></footer>
+<footer><div class="wrap">Cần hỗ trợ: <span id="fphone">0833 892 206</span></div></footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -88,7 +88,7 @@ footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
   const khoa = t => { $('f').hidden = true; $('chan').hidden = false; $('chan').querySelector('p').textContent = t; };
   let coso = null;
   (async () => { if (!cs) return khoa('Trang này cần đường dẫn riêng do Phòng khám gửi cho anh chị. Hãy mở lại đúng đường dẫn đó.'); if (!db) return khoa('Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi tải lại trang.');
-    try { const o = await db.collection('orgs').doc(cs).get(); if (!o.exists) return khoa('Không tìm thấy cơ sở trong đường dẫn này. Hãy xin lại đường dẫn từ Phòng khám.'); coso = o.data(); document.querySelectorAll('.tenpk').forEach(e => { e.textContent = coso.name; }); document.title = 'Cộng tác viên · ' + coso.name;
+    try { const o = await db.collection('orgs').doc(cs).get(); if (!o.exists) return khoa('Không tìm thấy cơ sở trong đường dẫn này. Hãy xin lại đường dẫn từ Phòng khám.'); coso = o.data(); document.querySelectorAll('.tenpk').forEach(e => { e.textContent = coso.name; }); document.title = 'Cộng tác viên · ' + coso.name; if (coso.phone) { $('hphone').textContent = coso.phone; $('hphone').href = 'tel:' + coso.phone.replace(/[^\d+]/g, ''); $('fphone').textContent = coso.phone + ' (' + coso.name + ')'; } document.querySelector('a.logo').href = './?cs=' + cs;
       if (ma0) { $('ctvMa').value = ma0; const m = await db.collection('orgs').doc(cs).collection('ctvMa').doc(ma0).get(); if (m.exists && m.data().active) { const d = m.data(); if (d.ten && !$('ctvTen').value) $('ctvTen').value = d.ten; if (d.sdt && !$('ctvSdt').value) $('ctvSdt').value = d.sdt; $('ctvMa').readOnly = true; } else msg('Mã cộng tác viên ' + ma0 + ' chưa được cấp hoặc đã tắt. Hãy liên hệ Phòng khám.', true); } }
     catch (e) { khoa('Chưa tải được thông tin cơ sở. Hãy tải lại trang.'); } })();
   // Nhớ thông tin cộng tác viên trên máy này để lần sau khỏi gõ lại
