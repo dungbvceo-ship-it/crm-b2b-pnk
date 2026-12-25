@@ -1,22 +1,69 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin() { return request.auth != null && request.auth.token.email == 'dungbv.ceo@gmail.com' && request.auth.token.email_verified; }
-    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
-    function approved() { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().status == 'approved'; }
+    function signed() { return request.auth != null; }
+    // Chủ nền tảng: xem danh sách cơ sở và đổi gói
+    function isSuper() { return signed() && request.auth.token.email == 'dungbv.ceo@gmail.com' && request.auth.token.email_verified; }
+    function mp(org) { return /databases/$(database)/documents/orgs/$(org)/members/$(request.auth.uid); }
+    function isMem(org) { return signed() && exists(mp(org)) && get(mp(org)).data.status == 'approved'; }
+    function role(org) { return get(mp(org)).data.role; }
+    function myMa(org) { return get(mp(org)).data.maNV; }
+    function isBoss(org) { return isMem(org) && role(org) == 'Giám đốc'; }
+    function isLead(org) { return isMem(org) && role(org) in ['Giám đốc', 'Sale Admin']; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
     match /users/{uid} {
-      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
-      allow create: if request.auth != null && request.auth.uid == uid && request.resource.data.status == 'pending' && request.resource.data.role == '' && request.resource.data.maNV == '' && request.resource.data.email == request.auth.token.email;
-      allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'company', 'roleWanted']));
-      allow delete: if isAdmin();
+      allow read: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['email', 'org']);
+      allow update: if signed() && request.auth.uid == uid && changed().hasOnly(['email', 'org']);
     }
-    match /doan/{id} {
-      allow read: if isAdmin() || (approved() && (me().role != 'Kinh doanh' || resource.data.maNV == me().maNV));
-      allow write: if isAdmin();
-    }
-      // Cộng tác viên giới thiệu khách hàng: ai cũng gửi được một bản ghi mới, chỉ quản trị viên đọc và cập nhật
-    match /ctv/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['ctvTen','ctvSdt','ctvMa','khTen','khSdt','trieuChung','nhuCau','ngayDuKien','coAnh','tt','at'])
+
+    // Mỗi cơ sở y tế một không gian riêng; dữ liệu bên trong chỉ thành viên đã duyệt của cơ sở đó đọc được
+    match /orgs/{org} {
+      allow get: if true;
+      allow list: if isSuper();
+      allow create: if signed() && org.matches('^[a-z0-9][a-z0-9-]{2,23}$')
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'plan', 'createdAt', 'link'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && (request.resource.data.plan == 'trial' || isSuper());
+      allow update: if (isSuper() && changed().hasOnly(['plan', 'name', 'link'])) || (isBoss(org) && changed().hasOnly(['name', 'link']));
+
+      match /members/{uid} {
+        allow read: if isMem(org) || (signed() && request.auth.uid == uid);
+        allow create: if signed() && request.auth.uid == uid && request.resource.data.email == request.auth.token.email && (
+          (getAfter(/databases/$(database)/documents/orgs/$(org)).data.ownerUid == uid && request.resource.data.role == 'Giám đốc' && request.resource.data.status == 'approved')
+          || (request.resource.data.status == 'pending' && request.resource.data.role == '' && request.resource.data.maNV == '')
+          || (exists(/databases/$(database)/documents/orgs/$(org)/invites/$(request.auth.token.email))
+              && request.resource.data.status == 'approved'
+              && request.resource.data.role == get(/databases/$(database)/documents/orgs/$(org)/invites/$(request.auth.token.email)).data.role
+              && request.resource.data.maNV == get(/databases/$(database)/documents/orgs/$(org)/invites/$(request.auth.token.email)).data.maNV));
+        allow update: if isBoss(org) || (signed() && request.auth.uid == uid && changed().hasOnly(['name', 'roleWanted', 'photo']));
+        allow delete: if isBoss(org);
+      }
+      match /invites/{email} {
+        allow get: if isBoss(org) || (signed() && request.auth.token.email == email);
+        allow list: if isBoss(org);
+        allow write: if isBoss(org);
+      }
+      match /doan/{id} {
+        allow read: if isMem(org) && (role(org) != 'Kinh doanh' || resource.data.maNV == myMa(org));
+        allow create: if isLead(org) || (isMem(org) && role(org) == 'Kinh doanh' && request.resource.data.maNV == myMa(org));
+        allow update: if isLead(org)
+          || (isMem(org) && role(org) == 'Kinh doanh' && resource.data.maNV == myMa(org) && request.resource.data.maNV == myMa(org))
+          || (isMem(org) && role(org) != 'Kinh doanh' && changed().hasOnly(['done', 'updAt', 'updBy']));
+        allow delete: if isLead(org);
+      }
+      // Mã cộng tác viên do Giám đốc, Sale Admin cấp; trang công khai chỉ kiểm tra được một mã cụ thể
+      match /ctvMa/{ma} {
+        allow get: if true;
+        allow list: if isMem(org);
+        allow write: if isLead(org);
+      }
+      match /ctv/{id} {
+        allow create: if exists(/databases/$(database)/documents/orgs/$(org)/ctvMa/$(request.resource.data.ctvMa))
+          && get(/databases/$(database)/documents/orgs/$(org)/ctvMa/$(request.resource.data.ctvMa)).data.active == true
+          && request.resource.data.keys().hasOnly(['ctvTen','ctvSdt','ctvMa','khTen','khSdt','trieuChung','nhuCau','ngayDuKien','coAnh','tt','at'])
         && request.resource.data.ctvTen is string && request.resource.data.ctvTen.size() > 0 && request.resource.data.ctvTen.size() <= 80
         && request.resource.data.ctvSdt is string && request.resource.data.ctvSdt.size() >= 9 && request.resource.data.ctvSdt.size() <= 15
         && request.resource.data.ctvMa is string && request.resource.data.ctvMa.size() > 0 && request.resource.data.ctvMa.size() <= 20
@@ -28,13 +75,22 @@ service cloud.firestore {
         && request.resource.data.coAnh is bool
         && request.resource.data.tt == 'Mới'
         && request.resource.data.at == request.time;
-      allow read, update, delete: if isAdmin();
+        allow read: if isMem(org) && role(org) in ['Giám đốc', 'Sale Admin', 'Chăm sóc khách hàng'];
+        allow update: if isMem(org) && role(org) in ['Giám đốc', 'Sale Admin', 'Chăm sóc khách hàng'] && changed().hasOnly(['tt']);
+        allow delete: if isBoss(org);
+      }
+      match /ctv_anh/{id} {
+        allow create: if request.resource.data.keys().hasOnly(['anh', 'at'])
+          && request.resource.data.anh is string && request.resource.data.anh.size() < 1000000
+          && request.resource.data.at == request.time;
+        allow read: if isLead(org);
+        allow delete: if isBoss(org);
+      }
     }
-    match /ctv_anh/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['anh','at'])
-        && request.resource.data.anh is string && request.resource.data.anh.size() < 1000000
-        && request.resource.data.at == request.time;
-      allow read, delete: if isAdmin();
-    }
+
+    // Dữ liệu cũ trước khi tách theo cơ sở: chỉ chủ nền tảng đọc, không ai ghi thêm
+    match /doan/{id} { allow read, delete: if isSuper(); }
+    match /ctv/{id} { allow read, delete: if isSuper(); }
+    match /ctv_anh/{id} { allow read, delete: if isSuper(); }
   }
 }

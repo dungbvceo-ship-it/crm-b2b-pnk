@@ -39,11 +39,12 @@ footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
 <header><div class="wrap"><a class="logo" href="./">CRM <span>B2B</span> khám sức khỏe doanh nghiệp</a><a href="tel:0833892206">0833 892 206</a></div></header>
 <div class="top"><div class="wrap">
   <span class="eyebrow">Dành cho cộng tác viên</span>
-  <h1>Ghi nhận khách hàng anh chị giới thiệu tới Phòng khám</h1>
+  <h1>Ghi nhận khách hàng anh chị giới thiệu tới <span class="tenpk">Phòng khám</span></h1>
   <p>Điền một lần cho mỗi khách hàng. Thông tin được chuyển thẳng tới đầu mối của Phòng khám để liên hệ và ghi nhận công giới thiệu cho anh chị.</p>
   <ol class="steps"><li>Thông tin của anh chị</li><li>Thông tin khách hàng</li><li>Ảnh tin nhắn đã báo đầu mối</li></ol>
 </div></div>
 <main><div class="wrap">
+<div class="done" id="chan" hidden><h2 style="color:var(--navy)">Chưa mở được biểu mẫu</h2><p></p></div>
 <form id="f" novalidate>
   <fieldset><legend>1. Thông tin cộng tác viên</legend>
     <div class="g">
@@ -82,8 +83,16 @@ footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
   const cfg = { apiKey: 'AIzaSyA5iRIp60Q49U9xlx-5lSYaXrZFUSdtsN8', authDomain: 'b2b-crm-2027.firebaseapp.com', projectId: 'b2b-crm-2027', storageBucket: 'b2b-crm-2027.firebasestorage.app', messagingSenderId: '541553337724', appId: '1:541553337724:web:e76947d2313771733330f9' };
   const $ = id => document.getElementById(id), msg = (t, bad) => { $('msg').textContent = t; $('msg').className = 'msg' + (bad ? ' bad' : ''); };
   let db = null, anh = ''; try { firebase.initializeApp(cfg); db = firebase.firestore(); } catch (e) { }
+  // Trang gắn với một cơ sở qua ?cs=mã-cơ-sở; mã cộng tác viên (?ma=) do cơ sở cấp và phải đang bật
+  const qs = new URLSearchParams(location.search), cs = (qs.get('cs') || '').toLowerCase().replace(/[^a-z0-9-]/g, ''), ma0 = (qs.get('ma') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  const khoa = t => { $('f').hidden = true; $('chan').hidden = false; $('chan').querySelector('p').textContent = t; };
+  let coso = null;
+  (async () => { if (!cs) return khoa('Trang này cần đường dẫn riêng do Phòng khám gửi cho anh chị. Hãy mở lại đúng đường dẫn đó.'); if (!db) return khoa('Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi tải lại trang.');
+    try { const o = await db.collection('orgs').doc(cs).get(); if (!o.exists) return khoa('Không tìm thấy cơ sở trong đường dẫn này. Hãy xin lại đường dẫn từ Phòng khám.'); coso = o.data(); document.querySelectorAll('.tenpk').forEach(e => { e.textContent = coso.name; }); document.title = 'Cộng tác viên · ' + coso.name;
+      if (ma0) { $('ctvMa').value = ma0; const m = await db.collection('orgs').doc(cs).collection('ctvMa').doc(ma0).get(); if (m.exists && m.data().active) { const d = m.data(); if (d.ten && !$('ctvTen').value) $('ctvTen').value = d.ten; if (d.sdt && !$('ctvSdt').value) $('ctvSdt').value = d.sdt; $('ctvMa').readOnly = true; } else msg('Mã cộng tác viên ' + ma0 + ' chưa được cấp hoặc đã tắt. Hãy liên hệ Phòng khám.', true); } }
+    catch (e) { khoa('Chưa tải được thông tin cơ sở. Hãy tải lại trang.'); } })();
   // Nhớ thông tin cộng tác viên trên máy này để lần sau khỏi gõ lại
-  const KEEP = ['ctvTen', 'ctvSdt', 'ctvMa']; try { const s = JSON.parse(localStorage.getItem('ctv') || '{}'); KEEP.forEach(k => { if (s[k]) $(k).value = s[k]; }); } catch (e) { }
+  const KEEP = ['ctvTen', 'ctvSdt', 'ctvMa']; try { const s = JSON.parse(localStorage.getItem('ctv:' + (new URLSearchParams(location.search).get('cs') || '')) || '{}'); KEEP.forEach(k => { if (s[k]) $(k).value = s[k]; }); } catch (e) { }
   const t = new Date(); $('ngayDuKien').min = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   // Thu nhỏ ảnh về tối đa 1400 điểm ảnh và dưới khoảng 700 KB để lưu kèm bản ghi
   async function nen(file) { const url = URL.createObjectURL(file); try { const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); let side = 1400, q = .78, out = ''; for (let n = 0; n < 6; n++) { const k = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q); if (out.length < 900000) return out; side *= .8; q -= .08; } return out.length < 1000000 ? out : ''; } finally { URL.revokeObjectURL(url); } }
@@ -96,13 +105,14 @@ footer{color:var(--muted);font-size:13.5px;padding:0 0 36px}
     if (!okSdt(v('ctvSdt'))) { msg('Số điện thoại cộng tác viên chưa đúng. Ví dụ: 0912 345 678.', true); $('ctvSdt').focus(); return; }
     if (v('khSdt') && !okSdt(v('khSdt'))) { msg('Số điện thoại khách hàng chưa đúng. Có thể để trống nếu chưa có.', true); $('khSdt').focus(); return; }
     if (!$('dongY').checked) { msg('Cần xác nhận khách hàng đã đồng ý chuyển thông tin.', true); $('dongY').focus(); return; }
-    if (!db) { msg('Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi tải lại trang.', true); return; }
+    if (!db || !coso) { msg('Chưa kết nối được máy chủ. Hãy kiểm tra mạng rồi tải lại trang.', true); return; }
     const b = $('gui'); b.disabled = true; msg('Đang gửi…');
-    try { const ref = db.collection('ctv').doc(), at = firebase.firestore.FieldValue.serverTimestamp(), bt = db.batch();
+    try { const og = db.collection('orgs').doc(cs), mm = await og.collection('ctvMa').doc(v('ctvMa').toUpperCase()).get(); if (!mm.exists || !mm.data().active) { msg('Mã cộng tác viên này chưa được cấp hoặc đã tắt. Hãy kiểm tra lại mã hoặc liên hệ Phòng khám.', true); $('ctvMa').focus(); b.disabled = false; return; }
+      const ref = og.collection('ctv').doc(), at = firebase.firestore.FieldValue.serverTimestamp(), bt = db.batch();
       bt.set(ref, { ctvTen: v('ctvTen'), ctvSdt: sdt(v('ctvSdt')), ctvMa: v('ctvMa').toUpperCase(), khTen: v('khTen'), khSdt: sdt(v('khSdt')), trieuChung: v('trieuChung'), nhuCau: v('nhuCau'), ngayDuKien: v('ngayDuKien'), coAnh: !!anh, tt: 'Mới', at });
-      if (anh) bt.set(db.collection('ctv_anh').doc(ref.id), { anh, at });
+      if (anh) bt.set(og.collection('ctv_anh').doc(ref.id), { anh, at });
       await bt.commit();
-      try { localStorage.setItem('ctv', JSON.stringify(Object.fromEntries(KEEP.map(k => [k, v(k)])))); } catch (x) { }
+      try { localStorage.setItem('ctv:' + cs, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, v(k)])))); } catch (x) { }
       $('ma').textContent = ref.id.slice(0, 6).toUpperCase(); $('f').hidden = true; $('done').hidden = false; $('done').scrollIntoView({ block: 'center' }); }
     catch (x) { msg('Chưa gửi được' + (x && x.code ? ' (mã lỗi: ' + x.code + ')' : '') + '. Thông tin anh chị vừa điền vẫn còn nguyên, hãy thử gửi lại.', true); }
     b.disabled = false; });
